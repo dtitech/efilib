@@ -1,0 +1,94 @@
+//------------------------------------------------------------------------------
+// @file
+// EFI S3 Save State Protocol
+//
+// Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
+//
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+//------------------------------------------------------------------------------
+#ifndef _H_EFI_S3_SAVE_STATE_PROTOCOL
+#define _H_EFI_S3_SAVE_STATE_PROTOCOL
+//------------------------------------------------------------------------------
+#include <protocol/efi_smbus_hc.h>
+//------------------------------------------------------------------------------
+
+#define EFI_S3_SAVE_STATE_PROTOCOL_GUID     { 0xE857CAF6, 0xC046, 0x45DC, { 0xBE, 0x3F, 0xEE, 0x07, 0x65, 0xFB, 0xA8, 0x87 } }
+
+#define EFI_BOOT_SCRIPT_IO_WRITE_OPCODE               0x00
+#define EFI_BOOT_SCRIPT_IO_READ_WRITE_OPCODE          0x01
+#define EFI_BOOT_SCRIPT_MEM_WRITE_OPCODE              0x02
+#define EFI_BOOT_SCRIPT_MEM_READ_WRITE_OPCODE         0x03
+#define EFI_BOOT_SCRIPT_PCI_CONFIG_WRITE_OPCODE       0x04
+#define EFI_BOOT_SCRIPT_PCI_CONFIG_READ_WRITE_OPCODE  0x05
+#define EFI_BOOT_SCRIPT_SMBUS_EXECUTE_OPCODE          0x06
+#define EFI_BOOT_SCRIPT_STALL_OPCODE                  0x07
+#define EFI_BOOT_SCRIPT_DISPATCH_OPCODE               0x08
+#define EFI_BOOT_SCRIPT_DISPATCH_2_OPCODE             0x09
+#define EFI_BOOT_SCRIPT_INFORMATION_OPCODE            0x0A
+#define EFI_BOOT_SCRIPT_PCI_CONFIG2_WRITE_OPCODE      0x0B
+#define EFI_BOOT_SCRIPT_PCI_CONFIG2_READ_WRITE_OPCODE 0x0C
+#define EFI_BOOT_SCRIPT_IO_POLL_OPCODE                0x0D
+#define EFI_BOOT_SCRIPT_MEM_POLL_OPCODE               0x0E
+#define EFI_BOOT_SCRIPT_PCI_CONFIG_POLL_OPCODE        0x0F
+#define EFI_BOOT_SCRIPT_PCI_CONFIG2_POLL_OPCODE       0x10
+
+//------------------------------------------------------------------------------
+
+typedef enum _EFI_BOOT_SCRIPT_WIDTH {
+    EfiBootScriptWidthUint8,
+    EfiBootScriptWidthUint16,
+    EfiBootScriptWidthUint32,
+    EfiBootScriptWidthUint64,
+    EfiBootScriptWidthFifoUint8,
+    EfiBootScriptWidthFifoUint16,
+    EfiBootScriptWidthFifoUint32,
+    EfiBootScriptWidthFifoUint64,
+    EfiBootScriptWidthFillUint8,
+    EfiBootScriptWidthFillUint16,
+    EfiBootScriptWidthFillUint32,
+    EfiBootScriptWidthFillUint64,
+    EfiBootScriptWidthMaximum
+} EFI_BOOT_SCRIPT_WIDTH;
+
+typedef VOID *EFI_S3_BOOT_SCRIPT_POSITION;
+
+struct _EFI_S3_SAVE_STATE_PROTOCOL;
+typedef struct _EFI_S3_SAVE_STATE_PROTOCOL EFI_S3_SAVE_STATE_PROTOCOL;
+
+//------------------------------------------------------------------------------
+
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_IO_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN UINTN Count, IN VOID *Buffer);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_IO_READ_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN VOID *Data, IN VOID *DataMask);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_MEM_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN UINTN Count, IN VOID *Buffer);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_MEM_READ_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN VOID *Data, IN VOID *DataMask);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_PCI_CONFIG_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN UINTN Count, IN VOID *Buffer);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_PCI_CONFIG_READ_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN VOID *Data, IN VOID *DataMask);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_SMBUS_EXECUTE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_SMBUS_DEVICE_ADDRESS SlaveAddress, IN EFI_SMBUS_DEVICE_COMMAND Command, IN EFI_SMBUS_OPERATION Operation, IN BOOLEAN PecCheck, IN UINTN *Length, IN VOID *Buffer);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_STALL)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN UINTN Duration);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_DISPATCH)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_PHYSICAL_ADDRESS EntryPoint);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_DISPATCH_2)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_PHYSICAL_ADDRESS EntryPoint, IN EFI_PHYSICAL_ADDRESS Context);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_INFORMATION)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN UINT32 InformationLength, IN EFI_PHYSICAL_ADDRESS Information);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_PCI_CONFIG2_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT16 Segment, IN UINT64 Address, IN UINTN Count, IN VOID *Buffer);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_PCI_CONFIG2_READ_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT16 Segment, IN UINT64 Address, IN VOID *Data, IN VOID *DataMask);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_IO_POLL)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN VOID *Data, IN VOID *DataMask, IN UINT64 Delay);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_MEM_POLL)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN VOID *Data, IN VOID *DataMask, IN UINT64 Delay);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_PCI_CONFIG_POLL)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT64 Address, IN VOID *Data, IN VOID *DataMask, IN UINT64 Delay);
+typedef EFI_STATUS (EFIAPI *EFI_BOOT_SCRIPT_PCI_CONFIG2_POLL)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINT16 OpCode, IN EFI_BOOT_SCRIPT_WIDTH Width, IN UINT16 Segment, IN UINT64 Address, IN VOID *Data, IN VOID *DataMask, IN UINT64 Delay);
+
+typedef EFI_STATUS (EFIAPI *EFI_S3_SAVE_STATE_WRITE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN UINTN OpCode, ...);
+typedef EFI_STATUS (EFIAPI *EFI_S3_SAVE_STATE_INSERT)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN BOOLEAN BeforeOrAfter, IN OUT EFI_S3_BOOT_SCRIPT_POSITION *Position OPTIONAL, IN UINTN OpCode, ...);
+typedef EFI_STATUS (EFIAPI *EFI_S3_SAVE_STATE_LABEL)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN BOOLEAN BeforeOrAfter, IN BOOLEAN CreateIfNotFound, IN OUT EFI_S3_BOOT_SCRIPT_POSITION *Position OPTIONAL, IN CONST CHAR8 *Label);
+typedef EFI_STATUS (EFIAPI *EFI_S3_SAVE_STATE_COMPARE)(IN CONST EFI_S3_SAVE_STATE_PROTOCOL *This, IN EFI_S3_BOOT_SCRIPT_POSITION Position1, IN EFI_S3_BOOT_SCRIPT_POSITION Position2, OUT UINTN *RelativePosition);
+
+//------------------------------------------------------------------------------
+
+typedef struct _EFI_S3_SAVE_STATE_PROTOCOL {
+    EFI_S3_SAVE_STATE_WRITE       Write;
+    EFI_S3_SAVE_STATE_INSERT      Insert;
+    EFI_S3_SAVE_STATE_LABEL       Label;
+    EFI_S3_SAVE_STATE_COMPARE     Compare;
+} EFI_S3_SAVE_STATE_PROTOCOL;
+
+//------------------------------------------------------------------------------
+#endif // _H_EFI_S3_SAVE_STATE_PROTOCOL
+//------------------------------------------------------------------------------

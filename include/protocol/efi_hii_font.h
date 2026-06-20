@@ -11,7 +11,6 @@
 //------------------------------------------------------------------------------
 #include <efi_defs.h>
 #include <protocol/efi_hii_database.h>
-#include <protocol/efi_hii_string.h>
 #include <protocol/efi_hii_image.h>
 //------------------------------------------------------------------------------
 

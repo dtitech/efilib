@@ -16,7 +16,7 @@
 
 //------------------------------------------------------------------------------
 
-typedef enum {
+typedef enum _EFI_CPU_IO_PROTOCOL_WIDTH {
     EfiCpuIoWidthUint8,
     EfiCpuIoWidthUint16,
     EfiCpuIoWidthUint32,
@@ -41,7 +41,7 @@ typedef EFI_STATUS (EFIAPI *EFI_CPU_IO_PROTOCOL_IO_MEM)(IN EFI_CPU_IO2_PROTOCOL 
 
 //------------------------------------------------------------------------------
 
-typedef struct {
+typedef struct _EFI_CPU_IO_PROTOCOL_ACCESS {
     EFI_CPU_IO_PROTOCOL_IO_MEM         Read;
     EFI_CPU_IO_PROTOCOL_IO_MEM         Write;
 } EFI_CPU_IO_PROTOCOL_ACCESS;

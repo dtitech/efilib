@@ -10,6 +10,7 @@
 #define _H_EFI_SYSTEM_TABLE
 //------------------------------------------------------------------------------
 #include <efi_defs.h>
+#include <efi_configuration_table.h>
 #include <protocol/efi_simple_text_input.h>
 #include <protocol/efi_simple_text_output.h>
 #include <efi_runtime_services.h>
@@ -20,11 +21,6 @@
 #define MPS_TABLE_GUID                      { 0xEB9D2D2F, 0x2D88, 0x11D3, { 0x9A, 0x16, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
 
 //------------------------------------------------------------------------------
-
-typedef struct _EFI_CONFIGURATION_TABLE {
-    EFI_GUID                                VendorGuid;
-    VOID                                   *VendorTable;
-} EFI_CONFIGURATION_TABLE;
 
 typedef struct _EFI_SYSTEM_TABLE {
     EFI_TABLE_HEADER                        Hdr;

@@ -64,6 +64,12 @@ typedef struct _EFI_GRAPHICS_OUTPUT_BLT_PIXEL {
     UINT8                                   Reserved;
 } EFI_GRAPHICS_OUTPUT_BLT_PIXEL;
 
+// EDKII Non-standard
+typedef union {
+    EFI_GRAPHICS_OUTPUT_BLT_PIXEL           Pixel;
+    UINT32                                  Raw;
+} EFI_GRAPHICS_OUTPUT_BLT_PIXEL_UNION;
+
 //------------------------------------------------------------------------------
 
 struct _EFI_GRAPHICS_OUTPUT_PROTOCOL;

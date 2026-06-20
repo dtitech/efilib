@@ -27,26 +27,17 @@ typedef enum _EFI_DRIVER_DIAGNOSTIC_TYPE {
 } EFI_DRIVER_DIAGNOSTIC_TYPE;
 
 struct _EFI_DRIVER_DIAGNOSTICS_PROTOCOL;
-struct _EFI_DRIVER_DIAGNOSTICS2_PROTOCOL;
 typedef struct _EFI_DRIVER_DIAGNOSTICS_PROTOCOL EFI_DRIVER_DIAGNOSTICS_PROTOCOL;
-typedef struct _EFI_DRIVER_DIAGNOSTICS2_PROTOCOL EFI_DRIVER_DIAGNOSTICS2_PROTOCOL;
+typedef struct _EFI_DRIVER_DIAGNOSTICS_PROTOCOL EFI_DRIVER_DIAGNOSTICS2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 
 typedef EFI_STATUS (EFIAPI *EFI_DRIVER_DIAGNOSTICS_RUN_DIAGNOSTICS)(IN EFI_DRIVER_DIAGNOSTICS_PROTOCOL *This, IN EFI_HANDLE ControllerHandle, IN EFI_HANDLE ChildHandle OPTIONAL, IN EFI_DRIVER_DIAGNOSTIC_TYPE DiagnosticType, IN CHAR8 *Language, OUT EFI_GUID **ErrorType, OUT UINTN *BufferSize, OUT CHAR16 **Buffer); 
-typedef EFI_STATUS (EFIAPI *EFI_DRIVER_DIAGNOSTICS2_RUN_DIAGNOSTICS)(IN EFI_DRIVER_DIAGNOSTICS2_PROTOCOL *This, IN EFI_HANDLE ControllerHandle, IN EFI_HANDLE ChildHandle OPTIONAL, IN EFI_DRIVER_DIAGNOSTIC_TYPE DiagnosticType, IN CHAR8 *Language, OUT EFI_GUID **ErrorType, OUT UINTN *BufferSize, OUT CHAR16 **Buffer);
 
 //------------------------------------------------------------------------------
 
-// EFI
 struct _EFI_DRIVER_DIAGNOSTICS_PROTOCOL {
     EFI_DRIVER_DIAGNOSTICS_RUN_DIAGNOSTICS       RunDiagnostics;
-    CHAR8                                       *SupportedLanguages;
-};
-
-// UEFI
-struct _EFI_DRIVER_DIAGNOSTICS2_PROTOCOL {
-    EFI_DRIVER_DIAGNOSTICS2_RUN_DIAGNOSTICS      RunDiagnostics;
     CHAR8                                       *SupportedLanguages;
 };
 

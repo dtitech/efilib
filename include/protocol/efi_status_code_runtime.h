@@ -9,7 +9,6 @@
 #ifndef _H_EFI_STATUS_CODE_RUNTIME_PROTOCOL
 #define _H_EFI_STATUS_CODE_RUNTIME_PROTOCOL
 //------------------------------------------------------------------------------
-#include <efi_defs.h>
 #include <guid/efi_status_code_data.h>
 //------------------------------------------------------------------------------
 
