@@ -20,6 +20,9 @@
 #define SAL_SYSTEM_TABLE_GUID               { 0xEB9D2D32, 0x2D88, 0x11D3, { 0x9A, 0x16, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
 #define MPS_TABLE_GUID                      { 0xEB9D2D2F, 0x2D88, 0x11D3, { 0x9A, 0x16, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
 
+#define EFI_SYSTEM_TABLE_SIGNATURE          0x5453595320494249llu
+#define EFI_SYSTEM_TABLE_REVISION           EFI_2_110_SPECIFICATION_VERSION
+
 //------------------------------------------------------------------------------
 
 typedef struct _EFI_SYSTEM_TABLE {

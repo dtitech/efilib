@@ -170,11 +170,30 @@
 #define BIT62                               0x4000000000000000ull
 #define BIT63                               0x8000000000000000ull
 
-
 #define EFI_TIME_ADJUST_DAYLIGHT            0x01
 #define EFI_TIME_IN_DAYLIGHT                0x02
 
-#define EFI_UNSPECIFIED_TIMEZONE            0x07ff
+#define EFI_UNSPECIFIED_TIMEZONE            0x07FF
+
+#define EFI_TABLE_REVISION(Major, Minor)    ((Major << 16) | (Minor))
+
+#define EFI_2_110_SPECIFICATION_VERSION     ((2 << 16) | (110))
+#define EFI_2_100_SPECIFICATION_VERSION     ((2 << 16) | (100))
+#define EFI_2_90_SPECIFICATION_VERSION      ((2 << 16) | (90))
+#define EFI_2_80_SPECIFICATION_VERSION      ((2 << 16) | (80))
+#define EFI_2_70_SPECIFICATION_VERSION      ((2 << 16) | (70))
+#define EFI_2_60_SPECIFICATION_VERSION      ((2 << 16) | (60))
+#define EFI_2_50_SPECIFICATION_VERSION      ((2 << 16) | (50))
+#define EFI_2_40_SPECIFICATION_VERSION      ((2 << 16) | (40))
+#define EFI_2_31_SPECIFICATION_VERSION      ((2 << 16) | (31))
+#define EFI_2_30_SPECIFICATION_VERSION      ((2 << 16) | (30))
+#define EFI_2_20_SPECIFICATION_VERSION      ((2 << 16) | (20))
+#define EFI_2_10_SPECIFICATION_VERSION      ((2 << 16) | (10))
+#define EFI_2_00_SPECIFICATION_VERSION      ((2 << 16) | (00))
+#define EFI_1_10_SPECIFICATION_VERSION      ((1 << 16) | (10))
+#define EFI_1_02_SPECIFICATION_VERSION      ((1 << 16) | (02))
+#define EFI_SPECIFICATION_VERSION           EFI_2_110_SPECIFICATION_VERSION
+
 
 typedef VOID                               *EFI_EVENT;
 typedef VOID                               *EFI_HANDLE;

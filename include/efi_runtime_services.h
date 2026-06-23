@@ -9,14 +9,32 @@
 #ifndef _H_EFI_RUNTIME_SERVICES
 #define _H_EFI_RUNTIME_SERVICES
 //------------------------------------------------------------------------------
-#include <efi_defs.h>
+#include <guid/efi_win_certificate.h>
 //------------------------------------------------------------------------------
 
-#define EFI_OPTIONAL_POINTER                0x00000001
+#define EFI_RUNTIME_SERVICES_SIGNATURE      0x56524553544E5552llu
+#define EFI_RUNTIME_SERVICES_REVISION       EFI_2_110_SPECIFICATION_VERSION
 
-#define CAPSULE_FLAGS_PERSIST_ACROSS_RESET  0x00010000
-#define CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE 0x00020000
-#define CAPSULE_FLAGS_INITIATE_RESET        0x00040000
+#define EFI_OPTIONAL_POINTER                               0x00000001
+
+#define EFI_VARIABLE_AUTHENTICATION_3_CERT_ID_SHA256       1
+#define EFI_VARIABLE_AUTHENTICATION_3_TIMESTAMP_TYPE       1
+#define EFI_VARIABLE_AUTHENTICATION_3_NONCE_TYPE           2
+
+// Variable Attributes
+#define EFI_VARIABLE_NON_VOLATILE                          0x00000001
+#define EFI_VARIABLE_BOOTSERVICE_ACCESS                    0x00000002
+#define EFI_VARIABLE_RUNTIME_ACCESS                        0x00000004
+#define EFI_VARIABLE_HARDWARE_ERROR_RECORD                 0x00000008
+#define EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS            0x00000010
+#define EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS 0x00000020
+#define EFI_VARIABLE_APPEND_WRITE                          0x00000040
+#define EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS         0x00000080
+
+// Capsule Flags
+#define CAPSULE_FLAGS_PERSIST_ACROSS_RESET                 0x00010000
+#define CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE                0x00020000
+#define CAPSULE_FLAGS_INITIATE_RESET                       0x00040000
 
 typedef enum EFI_RESET_TYPE {
     EfiResetCold,
@@ -24,6 +42,37 @@ typedef enum EFI_RESET_TYPE {
     EfiResetShutdown,
     EfiResetPlatformSpecific
 } EFI_RESET_TYPE;
+
+typedef struct _EFI_VARIABLE_AUTHENTICATION_3_CERT_ID {
+    UINT8                                   Type;
+    UINT32                                  IdSize;
+    UINT8                                   Id[];
+} EFI_VARIABLE_AUTHENTICATION_3_CERT_ID;
+
+typedef struct _EFI_VARIABLE_AUTHENTICATION_3_NONCE {
+    UINT32                                  NonceSize;
+    UINT8                                   Nonce[];
+}  EFI_VARIABLE_AUTHENTICATION_3_NONCE;
+
+// A counter-based authentication method descriptor template
+typedef struct _EFI_VARIABLE_AUTHENTICATION {
+    UINT64                                  MonotonicCount;
+    WIN_CERTIFICATE_UEFI_GUID               AuthInfo;
+} EFI_VARIABLE_AUTHENTICATION;
+
+// A time-based authentication method descriptor template
+typedef struct _EFI_VARIABLE_AUTHENTICATION_2 {
+    EFI_TIME                                TimeStamp;
+    WIN_CERTIFICATE_UEFI_GUID               AuthInfo;
+} EFI_VARIABLE_AUTHENTICATION_2;
+
+// An extensible implementation of the Variable Authentication structure.
+typedef struct {
+    UINT8                                   Version;
+    UINT8                                   Type;
+    UINT32                                  MetadataSize;
+    UINT32                                  Flags;
+} EFI_VARIABLE_AUTHENTICATION_3;
 
 typedef struct EFI_CAPSULE_BLOCK_DESCRIPTOR {
     UINT64                                  Length;

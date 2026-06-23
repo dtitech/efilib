@@ -9,6 +9,7 @@
 #ifndef _H_EFI_MM_SYSTEM_TABLE
 #define _H_EFI_MM_SYSTEM_TABLE
 //------------------------------------------------------------------------------
+#include <pi/pi_def.h>
 #include <efi_boot_services.h>
 #include <efi_configuration_table.h>
 #include <protocol/efi_mp_services.h>
@@ -16,7 +17,7 @@
 //------------------------------------------------------------------------------
 
 #define MM_MMST_SIGNATURE                   0x54534D53lu
-#define EFI_MM_SYSTEM_TABLE_REVISION        PI_SPECIFICATION_VERSION
+#define EFI_MM_SYSTEM_TABLE_REVISION        PI_1_90_SPECIFICATION_VERSION
 
 //------------------------------------------------------------------------------
 
@@ -40,11 +41,11 @@ typedef EFI_STATUS (EFIAPI *EFI_MM_INTERRUPT_UNREGISTER)(IN EFI_HANDLE DispatchH
 //------------------------------------------------------------------------------
 
 typedef struct _EFI_MM_ENTRY_CONTEXT {
-    EFI_MM_STARTUP_THIS_AP             MmStartupThisAp;
-    UINTN                              CurrentlyExecutingCpu;
-    UINTN                              NumberOfCpus;
-    UINTN                             *CpuSaveStateSize;
-    VOID                             **CpuSaveState;
+    EFI_MM_STARTUP_THIS_AP                  MmStartupThisAp;
+    UINTN                                   CurrentlyExecutingCpu;
+    UINTN                                   NumberOfCpus;
+    UINTN                                  *CpuSaveStateSize;
+    VOID                                  **CpuSaveState;
 } EFI_MM_ENTRY_CONTEXT;
 
 typedef VOID (EFIAPI *EFI_MM_ENTRY_POINT)(IN CONST EFI_MM_ENTRY_CONTEXT *MmEntryContext);

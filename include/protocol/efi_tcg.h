@@ -10,7 +10,7 @@
 #ifndef _H_EFI_TCG_PROTOCOL
 #define _H_EFI_TCG_PROTOCOL
 //------------------------------------------------------------------------------
-#include <efi_tcg.h>
+#include <standards/std_tcg.h>
 //------------------------------------------------------------------------------
 
 #define EFI_TCG_PROTOCOL_GUID          { 0xF541796D, 0xA62E, 0x4954, { 0xA7, 0x75, 0x95, 0x84, 0xF6, 0x1B, 0x9C, 0xDD } }

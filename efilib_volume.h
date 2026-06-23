@@ -15,23 +15,44 @@
 
 extern const EFI_GUID gEFI_FIRMWARE_VOLUME2_PROTOCOL_GUID;
 
+//------------------------------------------------------------------------------
+
+// Get Volume Handle
+EFI_STATUS EFIAPI _F_VOL_GetHandle(EFI_FIRMWARE_VOLUME2_PROTOCOL * Volume, EFI_HANDLE * Handle);
+
+// Get Volume NameGuid
+EFI_STATUS EFIAPI _F_VOL_GetName(EFI_FIRMWARE_VOLUME2_PROTOCOL * Volume, EFI_GUID * GUID);
+
+// Search for volume by GUID
+EFI_STATUS EFIAPI _F_VOL_FindVolume(const EFI_GUID * GUID, EFI_FIRMWARE_VOLUME2_PROTOCOL ** Volume);
+
 // Search for volume containing file
-EFI_STATUS EFIAPI _F_EFI_Volumes_FindVolumeByFile(const EFI_GUID *NameGuid, EFI_FIRMWARE_VOLUME2_PROTOCOL ** Volume);
+EFI_STATUS EFIAPI _F_VOL_FindVolumeByFile(const EFI_GUID *NameGuid, EFI_FIRMWARE_VOLUME2_PROTOCOL ** Volume);
+
+// Search for volumes containing file
+// If *Volume it not NULL, it indicates that output buffer is caller allocated,
+// in this case *Count indicates buffer capacity
+// If *Volume is NULL, new buffer will be allocated and *Count will indicate buffer capacity
+EFI_STATUS EFIAPI _F_VOL_FindVolumesByFile(const EFI_GUID *NameGuid, EFI_FIRMWARE_VOLUME2_PROTOCOL *** Volumes, UINTN *Count);
 
 // Read section from file, search in all volumes
-EFI_STATUS EFIAPI _F_EFI_Volumes_ReadSection(const EFI_GUID *NameGuid, EFI_SECTION_TYPE SectionType, void **Buffer, UINTN *BufferSize);
+// Buffer and BufferSize parameters behave according to ReadSection
+EFI_STATUS EFIAPI _F_VOL_ReadSection(const EFI_GUID *NameGuid, EFI_SECTION_TYPE SectionType, void **Buffer, UINTN *BufferSize);
 
 // Read text from USER_INTERFACE section
-static EFI_STATUS EFIAPI _F_EFI_Volumes_ReadSection_UI(const EFI_GUID *NameGuid, CHAR16 **Text)
+// If found, *Text will be newly allocated buffer
+static EFI_STATUS EFIAPI _F_VOL_ReadSection_UI(const EFI_GUID *NameGuid, CHAR16 **Text)
 {
     UINTN i_BufferSize = 0;
-    return _F_EFI_Volumes_ReadSection(NameGuid, EFI_SECTION_USER_INTERFACE, (VOID **)Text, &i_BufferSize);
+    *Text = NULL;
+    return _F_VOL_ReadSection(NameGuid, EFI_SECTION_USER_INTERFACE, (VOID **)Text, &i_BufferSize);
 }
 
 // Read data from first RAW section
-static EFI_STATUS EFIAPI _F_EFI_Volumes_ReadSection_RAW(const EFI_GUID *NameGuid, void **Buffer, UINTN *BufferSize)
+// Buffer and BufferSize parameters behave according to ReadSection
+static EFI_STATUS EFIAPI _F_VOL_ReadSection_RAW(const EFI_GUID *NameGuid, void **Buffer, UINTN *BufferSize)
 {
-    return _F_EFI_Volumes_ReadSection(NameGuid, EFI_SECTION_RAW, Buffer, BufferSize);
+    return _F_VOL_ReadSection(NameGuid, EFI_SECTION_RAW, Buffer, BufferSize);
 }
 
 //------------------------------------------------------------------------------

@@ -23,6 +23,29 @@
 
 #define EFI_FIRMWARE_CONTENTS_SIGNED_GUID   { 0x0f9d89e8, 0x9259, 0x4f76, { 0xa5, 0xaf, 0x0c, 0x89, 0xe3, 0x40, 0x23, 0xdf } }
 
+// FFS File Type
+#define EFI_FILETYPE_RAW                          0x01
+#define EFI_FILETYPE_FREEFORM                     0x02
+#define EFI_FILETYPE_SECURITY_CORE                0x03
+#define EFI_FILETYPE_PEI_CORE                     0x04
+#define EFI_FILETYPE_DXE_CORE                     0x05
+#define EFI_FILETYPE_PEIM                         0x06
+#define EFI_FILETYPE_DRIVER                       0x07
+#define EFI_FILETYPE_COMBINED_PEIM_DRIVER         0x08
+#define EFI_FILETYPE_APPLICATION                  0x09
+#define EFI_FILETYPE_MM                           0x0A
+#define EFI_FILETYPE_FIRMWARE_VOLUME_IMAGE        0x0B
+#define EFI_FILETYPE_COMBINED_MM_DXE              0x0C
+#define EFI_FILETYPE_MM_CORE                      0x0D
+#define EFI_FILETYPE_MM_STANDALONE                0x0E
+#define EFI_FILETYPE_MM_CORE_STANDALONE           0x0F
+#define EFI_FILETYPE_OEM_MIN                      0xC0
+#define EFI_FILETYPE_OEM_MAX                      0xDF
+#define EFI_FILETYPE_DEBUG_MIN                    0xE0
+#define EFI_FILETYPE_DEBUG_MAX                    0xEF
+#define EFI_FILETYPE_PAD                          0xF0
+#define EFI_FILETYPE_FFS_MAX                      0xFF
+
 // FFS File Attributes
 #define FFS_ATTRIB_LARGE_FILE                     0x01
 #define FFS_ATTRIB_FIXED                          0x04

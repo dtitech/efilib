@@ -9,7 +9,7 @@
 #ifndef _H_EFI_MM_ACCESS_PROTOCOL
 #define _H_EFI_MM_ACCESS_PROTOCOL
 //------------------------------------------------------------------------------
-#include <efi_defs.h>
+#include <pi/pi_def.h>
 //------------------------------------------------------------------------------
 
 #define EFI_MM_ACCESS_PROTOCOL_GUID    { 0xC2702B74, 0x800C, 0x4131, { 0x87, 0x46, 0x8F, 0xB5, 0xB8, 0x9C, 0xE4, 0xAC } }
@@ -30,13 +30,6 @@
 #define EFI_NEEDS_ECC_INITIALIZATION   0x00000040
 
 //------------------------------------------------------------------------------
-
-typedef struct _EFI_MMRAM_DESCRIPTOR {
-    EFI_PHYSICAL_ADDRESS               PhysicalStart;
-    EFI_PHYSICAL_ADDRESS               CpuStart;
-    UINT64                             PhysicalSize;
-    UINT64                             RegionState;
-} EFI_MMRAM_DESCRIPTOR;
 
 struct _EFI_MM_ACCESS_PROTOCOL ;
 typedef struct _EFI_MM_ACCESS_PROTOCOL EFI_MM_ACCESS_PROTOCOL;

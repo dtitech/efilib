@@ -47,7 +47,7 @@ typedef struct _EFI_SYSTEM_RESOURCE_TABLE {
     // EFI_SYSTEM_RESOURCE_ENTRY     Entries[];
 } EFI_SYSTEM_RESOURCE_TABLE;
 
-typedef struct {
+typedef struct _EFI_SYSTEM_RESOURCE_ENTRY {
     EFI_GUID                      FwClass;
     UINT32                        FwType;
     UINT32                        FwVersion;

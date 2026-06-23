@@ -51,6 +51,8 @@ static BOOLEAN EFIAPI _F_IsEqualGUID(const EFI_GUID *GUID1, const EFI_GUID *GUID
 void EFIAPI _F_GlobalInit(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable);
 EFI_STATUS EFIAPI _F_Exit(EFI_STATUS ExitStatus);
 
+VOID * EFIAPI _F_ST_FindConfigTable(EFI_GUID * GUID);
+
 //------------------------------------------------------------------------------
 #endif // _H_EFILIB_GLOBAL
 //------------------------------------------------------------------------------
