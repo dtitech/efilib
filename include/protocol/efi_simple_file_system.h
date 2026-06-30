@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Simple File System Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

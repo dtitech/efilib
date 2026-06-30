@@ -88,6 +88,18 @@
 #define EFI_WARN_FILE_SYSTEM                6
 #define EFI_WARN_RESET_REQUIRED             7
 
+// UDP Token Status definition
+#define EFI_NETWORK_UNREACHABLE             EFI_ERR_DEF(100)
+#define EFI_HOST_UNREACHABLE                EFI_ERR_DEF(101)
+#define EFI_PROTOCOL_UNREACHABLE            EFI_ERR_DEF(102)
+#define EFI_PORT_UNREACHABLE                EFI_ERR_DEF(103)
+
+// TCP Token Status definition
+#define EFI_CONNECTION_FIN                  EFI_ERR_DEF(104)
+#define EFI_CONNECTION_RESET                EFI_ERR_DEF(105)
+#define EFI_CONNECTION_REFUSED              EFI_ERR_DEF(106)
+
+// Memory Attribute Definitions
 #define EFI_MEMORY_UC                       0x0000000000000001
 #define EFI_MEMORY_WC                       0x0000000000000002
 #define EFI_MEMORY_WT                       0x0000000000000004
@@ -101,6 +113,7 @@
 #define EFI_MEMORY_RO                       0x0000000000020000
 #define EFI_MEMORY_SP                       0x0000000000040000
 #define EFI_MEMORY_CPU_CRYPTO               0x0000000000080000
+#define EFI_MEMORY_HOT_PLUGGABLE            0x0000000000100000
 #define EFI_MEMORY_RUNTIME                  0x8000000000000000
 #define EFI_MEMORY_ISA_VALID                0x4000000000000000
 #define EFI_MEMORY_ISA_MASK                 0x0FFFF00000000000
@@ -198,6 +211,7 @@
 typedef VOID                               *EFI_EVENT;
 typedef VOID                               *EFI_HANDLE;
 typedef VOID                               *EFI_HII_HANDLE;
+typedef VOID                               *EFI_PORT_HANDLE;
 typedef UINT64                              EFI_LBA;
 typedef UINT64                              EFI_PHYSICAL_ADDRESS;
 typedef UINTN                               EFI_STATUS;
@@ -211,12 +225,39 @@ typedef UINT16                              EFI_STRING_ID;
 typedef UINT16                              EFI_FORM_ID;
 typedef UINT16                              EFI_VARSTORE_ID;
 typedef UINT16                              EFI_ANIMATION_ID;
+typedef UINT16                              EFI_DEFAULT_ID;
 
 typedef CHAR16                             *EFI_STRING;
 
+typedef UINT8                               EFI_MAC_ADDRESS[32];
 typedef UINT32                              EFI_IPv4_ADDRESS;
 typedef UINT8                               EFI_IPv6_ADDRESS[16];
 
+typedef enum _EFI_ALLOCATE_TYPE {
+    AllocateAnyPages,
+    AllocateMaxAddress,
+    AllocateAddress,
+    MaxAllocateType
+} EFI_ALLOCATE_TYPE;
+
+typedef enum _EFI_MEMORY_TYPE {
+    EfiReservedMemoryType,
+    EfiLoaderCode,
+    EfiLoaderData,
+    EfiBootServicesCode,
+    EfiBootServicesData,
+    EfiRuntimeServicesCode,
+    EfiRuntimeServicesData,
+    EfiConventionalMemory,
+    EfiUnusableMemory,
+    EfiACPIReclaimMemory,
+    EfiACPIMemoryNVS,
+    EfiMemoryMappedIO,
+    EfiMemoryMappedIOPortSpace,
+    EfiPalCode,
+    EfiPersistentMemory,
+    EfiMaxMemoryType
+} EFI_MEMORY_TYPE;
 
 typedef struct _EFI_GUID {
     UINT32                                  Data1;
@@ -262,12 +303,26 @@ typedef struct _EFI_TIME_CAPABILITIES {
 } EFI_TIME_CAPABILITIES;
 
 typedef union _EFI_IP_ADDRESS {
-    UINT32                        Addr[4];
-    EFI_IPv4_ADDRESS              v4;
-    EFI_IPv6_ADDRESS              v6;
+    UINT32                                  Addr[4];
+    EFI_IPv4_ADDRESS                        v4;
+    EFI_IPv6_ADDRESS                        v6;
 } EFI_IP_ADDRESS;
 
-typedef UINT8 EFI_MAC_ADDRESS[32];
+typedef struct _BLUETOOTH_ADDRESS {
+    UINT8                                   Address[6];
+} BLUETOOTH_ADDRESS;
+
+typedef struct _BLUETOOTH_LE_ADDRESS {
+    UINT8                                   Address[6];
+    UINT8                                   Type;
+} BLUETOOTH_LE_ADDRESS;
+
+typedef struct _BLUETOOTH_CLASS_OF_DEVICE {
+    UINT8                                   FormatType:2;
+    UINT8                                   MinorDeviceClass:6;
+    UINT16                                  MajorDeviceClass:5;
+    UINT16                                  MajorServiceClass:11;
+} BLUETOOTH_CLASS_OF_DEVICE;
 
 typedef struct _EFI_EXP_BASE10_DATA {
     INT16                                   Value;

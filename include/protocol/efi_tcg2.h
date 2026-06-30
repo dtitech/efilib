@@ -15,8 +15,6 @@
 
 #define EFI_TCG2_PROTOCOL_GUID              { 0x607F766C, 0x7455, 0x42BE, { 0x93, 0x0B, 0xE4, 0xD7, 0x6D, 0xB2, 0x72, 0x0F } }
 
-#define EFI_TCG2_FINAL_EVENTS_TABLE_GUID    { 0x1E2ED096, 0x30E2, 0x4254, { 0xBD, 0x89, 0x86, 0x3B, 0xBE, 0xF8, 0x23, 0x25 } }
-
 #define EFI_TCG2_EVENT_LOG_FORMAT_TCG_1_2   0x00000001
 #define EFI_TCG2_EVENT_LOG_FORMAT_TCG_2     0x00000002
 
@@ -31,8 +29,6 @@
 
 // This bit SHALL be set when an event SHALL be extended but not logged
 #define PE_COFF_IMAGE                       0x0000000000000010
-
-#define EFI_TCG2_FINAL_EVENTS_TABLE_VERSION 1
 
 //------------------------------------------------------------------------------
 
@@ -71,12 +67,6 @@ typedef struct _EFI_TCG2_EVENT {
     EFI_TCG2_EVENT_HEADER              Header;
     UINT8                              Event[];
 } EFI_TCG2_EVENT;
-
-typedef struct _EFI_TCG2_FINAL_EVENTS_TABLE {
-    UINT64                             Version;
-    UINT64                             NumberOfEvents;
-    TCG_PCR_EVENT2                     Event; // Array []
-} EFI_TCG2_FINAL_EVENTS_TABLE;
 
 struct _EFI_TCG2_PROTOCOL;
 typedef struct _EFI_TCG2_PROTOCOL EFI_TCG2_PROTOCOL;

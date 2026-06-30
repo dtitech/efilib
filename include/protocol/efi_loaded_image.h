@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Loaded Image Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -20,6 +21,8 @@
 //------------------------------------------------------------------------------
 
 typedef EFI_STATUS (EFIAPI *EFI_IMAGE_UNLOAD)(IN EFI_HANDLE ImageHandle);
+
+//------------------------------------------------------------------------------
 
 typedef struct _EFI_LOADED_IMAGE_PROTOCOL {
     UINT32                                  Revision;

@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI PCI Host Bridge Resource Allocation Protocol
+// ADDED: IPIF for EFI 0.9
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

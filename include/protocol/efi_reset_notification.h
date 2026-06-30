@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Reset Notification Protocol
+// ADDED: UEFI 2.7
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

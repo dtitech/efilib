@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Device Path and Utils Protocols
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -9,16 +10,10 @@
 #ifndef _H_EFI_DEVICE_PATH_PROTOCOL
 #define _H_EFI_DEVICE_PATH_PROTOCOL
 //------------------------------------------------------------------------------
-#include <efi_defs.h>
-//------------------------------------------------------------------------------
 #include <protocol/efi_debugport.h>
 //------------------------------------------------------------------------------
 
 #define EFI_DEVICE_PATH_PROTOCOL_GUID                 { 0x09576E91, 0x6D3F, 0x11D2, { 0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B } }
-#define EFI_DEVICE_PATH_UTILITIES_PROTOCOL_GUID       { 0x0379BE4E, 0XD706, 0x437D, { 0xB0, 0x37, 0xED, 0xB8, 0x2F, 0xB7, 0x72, 0xA4 } }
-#define EFI_DEVICE_PATH_TO_TEXT_PROTOCOL_GUID         { 0x8B843E20, 0x8132, 0x4852, { 0x90, 0xCC, 0x55, 0x1A, 0x4E, 0x4A, 0x7F, 0x1C } }
-#define EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL_GUID       { 0x05C99A21, 0xC70F, 0x4AD2, { 0x8A, 0x5F, 0x35, 0xDF, 0x33, 0x43, 0xF5, 0x1E } }
-#define EFI_LOADED_IMAGE_DEVICE_PATH_PROTOCOL_GUID    { 0xBC62157E, 0x3E33, 0x4FEC, { 0x99, 0x20, 0x2D, 0x3B, 0x36, 0xD7, 0x50, 0xDF } }
 
 #define EFI_PC_ANSI_GUID                              { 0xE0C14753, 0xF9BE, 0x11D2, {0x9A, 0x0C, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
 #define EFI_VT_100_GUID                               { 0xDFA66065, 0xB419, 0x11D3, {0x9A, 0x2D, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
@@ -107,7 +102,7 @@
 //------------------------------------------------------------------------------
 
 #define PNP_EISA_ID_CONST                   0x41D0
-#define EISA_ID(mName, mNum)                ((UINT32) ((mName) | (mNum) << 16))
+#define EISA_ID(mName, mNum)                ((UINT32)((mName) | (mNum) << 16))
 #define EISA_PNP_ID(mPNPId)                 (EISA_ID(PNP_EISA_ID_CONST, (mPNPId)))
 
 #define PNP_EISA_ID_MASK                    0xFFFF
@@ -151,12 +146,6 @@
 //------------------------------------------------------------------------------
 #pragma pack(push,1)
 //------------------------------------------------------------------------------
-
-typedef struct _EFI_DEVICE_PATH_PROTOCOL {
-    UINT8                                   Type;
-    UINT8                                   SubType;
-    UINT16                                  Length;
-} EFI_DEVICE_PATH_PROTOCOL;
 
 typedef struct _EFI_PCI_DEVICE_PATH {
     UINT8                                   Type;
@@ -617,49 +606,18 @@ typedef struct _EFI_BBS_DEVICE_PATH {
 } EFI_BBS_DEVICE_PATH;
 
 //------------------------------------------------------------------------------
+
+typedef struct _EFI_DEVICE_PATH_PROTOCOL {
+    UINT8                                   Type;
+    UINT8                                   SubType;
+    UINT16                                  Length;
+} EFI_DEVICE_PATH_PROTOCOL;
+
+// DEPRECATED: Only for EFI 1.x compatibility
+typedef EFI_DEVICE_PATH_PROTOCOL EFI_DEVICE_PATH;
+
+//------------------------------------------------------------------------------
 #pragma pack(pop)
-//------------------------------------------------------------------------------
-
-typedef UINTN (EFIAPI *EFI_DEVICE_PATH_UTILS_GET_DEVICE_PATH_SIZE)(IN CONST EFI_DEVICE_PATH_PROTOCOL *DevicePath);
-typedef EFI_DEVICE_PATH_PROTOCOL* (EFIAPI *EFI_DEVICE_PATH_UTILS_DUP_DEVICE_PATH)(IN CONST EFI_DEVICE_PATH_PROTOCOL *DevicePath);
-typedef EFI_DEVICE_PATH_PROTOCOL* (EFIAPI *EFI_DEVICE_PATH_UTILS_APPEND_PATH)(IN CONST EFI_DEVICE_PATH_PROTOCOL *Src1, IN CONST EFI_DEVICE_PATH_PROTOCOL *Src2);
-typedef EFI_DEVICE_PATH_PROTOCOL* (EFIAPI *EFI_DEVICE_PATH_UTILS_APPEND_NODE)(IN CONST EFI_DEVICE_PATH_PROTOCOL *DevicePath, IN CONST EFI_DEVICE_PATH_PROTOCOL *DeviceNode);
-typedef EFI_DEVICE_PATH_PROTOCOL* (EFIAPI *EFI_DEVICE_PATH_UTILS_APPEND_INSTANCE)(IN CONST EFI_DEVICE_PATH_PROTOCOL *DevicePath, IN CONST EFI_DEVICE_PATH_PROTOCOL *DevicePathInstance);
-typedef EFI_DEVICE_PATH_PROTOCOL* (EFIAPI *EFI_DEVICE_PATH_UTILS_GET_NEXT_INSTANCE)(IN OUT EFI_DEVICE_PATH_PROTOCOL **DevicePathInstance, OUT UINTN *DevicePathInstanceSize OPTIONAL);
-typedef EFI_DEVICE_PATH_PROTOCOL* (EFIAPI *EFI_DEVICE_PATH_UTILS_CREATE_NODE)(IN UINT8 NodeType, IN UINT8 NodeSubType, IN UINT16 NodeLength);
-typedef BOOLEAN (EFIAPI *EFI_DEVICE_PATH_UTILS_IS_MULTI_INSTANCE)(IN CONST EFI_DEVICE_PATH_PROTOCOL *DevicePath);
-
-typedef struct _EFI_DEVICE_PATH_UTILITIES_PROTOCOL {
-    EFI_DEVICE_PATH_UTILS_GET_DEVICE_PATH_SIZE   GetDevicePathSize;
-    EFI_DEVICE_PATH_UTILS_DUP_DEVICE_PATH        DuplicateDevicePath;
-    EFI_DEVICE_PATH_UTILS_APPEND_PATH            AppendDevicePath;
-    EFI_DEVICE_PATH_UTILS_APPEND_NODE            AppendDeviceNode;
-    EFI_DEVICE_PATH_UTILS_APPEND_INSTANCE        AppendDevicePathInstance;
-    EFI_DEVICE_PATH_UTILS_GET_NEXT_INSTANCE      GetNextDevicePathInstance;
-    EFI_DEVICE_PATH_UTILS_IS_MULTI_INSTANCE      IsDevicePathMultiInstance;
-    EFI_DEVICE_PATH_UTILS_CREATE_NODE            CreateDeviceNode;
-} EFI_DEVICE_PATH_UTILITIES_PROTOCOL;
-
-//------------------------------------------------------------------------------
-
-typedef CHAR16* (EFIAPI *EFI_DEVICE_PATH_TO_TEXT_NODE)(IN CONST EFI_DEVICE_PATH_PROTOCOL *DeviceNode, IN BOOLEAN DisplayOnly, IN BOOLEAN AllowShortcuts);
-typedef CHAR16* (EFIAPI *EFI_DEVICE_PATH_TO_TEXT_PATH)(IN CONST EFI_DEVICE_PATH_PROTOCOL *DevicePath, IN BOOLEAN DisplayOnly, IN BOOLEAN AllowShortcuts);
-
-typedef struct _EFI_DEVICE_PATH_TO_TEXT_PROTOCOL {
-    EFI_DEVICE_PATH_TO_TEXT_NODE                 ConvertDeviceNodeToText;
-    EFI_DEVICE_PATH_TO_TEXT_PATH                 ConvertDevicePathToText;
-} EFI_DEVICE_PATH_TO_TEXT_PROTOCOL;
-
-//------------------------------------------------------------------------------
-
-typedef EFI_DEVICE_PATH_PROTOCOL* (EFIAPI *EFI_DEVICE_PATH_FROM_TEXT_NODE)(IN CONST CHAR16 *TextDeviceNode);
-typedef EFI_DEVICE_PATH_PROTOCOL* (EFIAPI *EFI_DEVICE_PATH_FROM_TEXT_PATH)(IN CONST CHAR16 *TextDevicePath);
-
-typedef struct _EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL {
-    EFI_DEVICE_PATH_FROM_TEXT_NODE               ConvertTextToDevicNode;
-    EFI_DEVICE_PATH_FROM_TEXT_PATH               ConvertTextToDevicPath;
-} EFI_DEVICE_PATH_FROM_TEXT_PROTOCOL;
-
 //------------------------------------------------------------------------------
 #endif // _H_EFI_DEVICE_PATH_PROTOCOL
 //------------------------------------------------------------------------------

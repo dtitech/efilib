@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Tape IO Protocol
+// ADDED: UEFI 2.0
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -35,8 +36,6 @@ typedef struct _EFI_TAPE_HEADER {
     CHAR8          TapeTitle[120];     // UTF-8
     CHAR8          pad[468];           // pad to 1024
 } EFI_TAPE_HEADER;
-
-//------------------------------------------------------------------------------
 
 struct _EFI_TAPE_IO_PROTOCOL;
 typedef struct _EFI_TAPE_IO_PROTOCOL EFI_TAPE_IO_PROTOCOL;

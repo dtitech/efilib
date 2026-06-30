@@ -1,7 +1,8 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI UGA IO Protocol
-// (deprecated)
+// ADDED: EFI 1.0
+// DEPRECATED: UEFI 2.0
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -82,8 +83,6 @@ typedef struct _UGA_IO_REQUEST {
     IN UINT64                ui64OutBufferSize;
     OUT UINT64               ui64BytesReturned;
 } UGA_IO_REQUEST;
-
-//------------------------------------------------------------------------------
 
 struct _EFI_UGA_IO_PROTOCOL;
 typedef struct _EFI_UGA_IO_PROTOCOL EFI_UGA_IO_PROTOCOL;

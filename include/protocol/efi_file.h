@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI File Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -79,6 +80,7 @@ struct _EFI_FILE_PROTOCOL {
     EFI_FILE_GET_INFO                       GetInfo;
     EFI_FILE_SET_INFO                       SetInfo;
     EFI_FILE_FLUSH                          Flush;
+    // UEFI 2.X
     EFI_FILE_OPEN_EX                        OpenEx;
     EFI_FILE_READ_EX                        ReadEx;
     EFI_FILE_WRITE_EX                       WriteEx;

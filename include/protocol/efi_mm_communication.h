@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Management Mode Communication Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -22,6 +23,7 @@ struct _EFI_MM_COMMUNICATION_PROTOCOL;
 struct _EFI_MM_COMMUNICATION2_PROTOCOL;
 struct _EFI_MM_COMMUNICATION3_PROTOCOL;
 typedef struct _EFI_MM_COMMUNICATION_PROTOCOL EFI_MM_COMMUNICATION_PROTOCOL;
+typedef struct _EFI_MM_COMMUNICATION_PROTOCOL EFI_SMM_COMMUNICATION_PROTOCOL;
 typedef struct _EFI_MM_COMMUNICATION2_PROTOCOL EFI_MM_COMMUNICATION2_PROTOCOL;
 typedef struct _EFI_MM_COMMUNICATION3_PROTOCOL EFI_MM_COMMUNICATION3_PROTOCOL;
 

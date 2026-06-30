@@ -9,7 +9,7 @@
 #include "efilib_acpi.h"
 //------------------------------------------------------------------------------
 #include <efilib_debug.h>
-#include <guid/efi_acpi.h>
+#include <guid/efi_configuration_table.h>
 #include <protocol/efi_acpi_table.h>
 //------------------------------------------------------------------------------
 

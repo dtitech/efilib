@@ -12,6 +12,8 @@
 #include <efilib_global.h>
 #include <efilib_mem.h>
 //------------------------------------------------------------------------------
+#include <protocol/efi_loaded_image_device_path.h>
+//------------------------------------------------------------------------------
 
 typedef UINTN (EFIAPI *_T_DEVPATH_NodeToTextW)(CHAR16 * Out, CHAR16 * End, const EFI_DEVICE_PATH_PROTOCOL * DeviceNode, BOOLEAN DisplayOnly, BOOLEAN AllowShortcuts);
 

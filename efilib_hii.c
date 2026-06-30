@@ -11,9 +11,11 @@
 #include <efilib_global.h>
 #include <efilib_mem.h>
 #include <protocol/efi_hii_database.h>
+#include <protocol/efi_hii_package_list.h>
 //------------------------------------------------------------------------------
 
-const EFI_GUID gEFI_HII_DATABASE_PROTOCOL_GUID   = EFI_HII_DATABASE_PROTOCOL_GUID;
+const EFI_GUID gEFI_HII_DATABASE_PROTOCOL_GUID        = EFI_HII_DATABASE_PROTOCOL_GUID;
+const EFI_GUID gEFI_HII_PACKAGE_LIST_PROTOCOL_GUID    = EFI_HII_PACKAGE_LIST_PROTOCOL_GUID;
 
 EFI_STATUS _F_HII_GetPackageLists(const EFI_HII_DATABASE_PROTOCOL * Proto, UINT8 PackageType, const EFI_GUID * PackageGuid, EFI_HII_HANDLE ** List, UINTN * Count)
 {
@@ -75,16 +77,16 @@ EFI_HII_PACKAGE_HEADER * _F_HII_GetPackageListHeaderFirst(EFI_HII_PACKAGE_LIST_H
     UINTN i_CurOff = sizeof(EFI_HII_PACKAGE_LIST_HEADER);
     UINTN i_ListSize = List->PackageLength;
 
-    Iter->i_List = List;
+    Iter->s_List = List;
 
     if (i_CurOff + sizeof(EFI_HII_PACKAGE_HEADER) > i_ListSize)
     {
-        Iter->i_Offset = 0;
+        Iter->s_Offset = 0;
         return NULL;
     }
 
     EFI_HII_PACKAGE_HEADER * i_CurHdr = (EFI_HII_PACKAGE_HEADER *)(i_Data + i_CurOff);
-    Iter->i_Offset = i_CurOff + i_CurHdr->Length;
+    Iter->s_Offset = i_CurOff + i_CurHdr->Length;
     if (i_CurHdr->Type == EFI_HII_PACKAGE_END)
         return NULL;
 
@@ -93,23 +95,23 @@ EFI_HII_PACKAGE_HEADER * _F_HII_GetPackageListHeaderFirst(EFI_HII_PACKAGE_LIST_H
 
 EFI_HII_PACKAGE_HEADER * _F_HII_GetPackageListHeaderNext(_T_HII_PackageListIter * Iter)
 {
-    BYTE * i_Data = (BYTE *)Iter->i_List;
-    UINTN i_CurOff = Iter->i_Offset;
+    BYTE * i_Data = (BYTE *)Iter->s_List;
+    UINTN i_CurOff = Iter->s_Offset;
 
-    if (!Iter->i_List)
+    if (!Iter->s_List)
         return NULL;
-    if (!Iter->i_Offset)
+    if (!Iter->s_Offset)
         return NULL;
 
-    UINTN i_ListSize = Iter->i_List->PackageLength;
+    UINTN i_ListSize = Iter->s_List->PackageLength;
     if (i_CurOff + sizeof(EFI_HII_PACKAGE_HEADER) > i_ListSize)
     {
-        Iter->i_Offset = 0;
+        Iter->s_Offset = 0;
         return NULL;
     }
 
     EFI_HII_PACKAGE_HEADER * i_CurHdr = (EFI_HII_PACKAGE_HEADER *)(i_Data + i_CurOff);
-    Iter->i_Offset = i_CurOff + i_CurHdr->Length;
+    Iter->s_Offset = i_CurOff + i_CurHdr->Length;
     if (i_CurHdr->Type == EFI_HII_PACKAGE_END)
         return NULL;
 

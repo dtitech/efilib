@@ -1,6 +1,8 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Legacy Region Protocol
+// ADDED: IPIF for EFI 0.9
+// DEPRECATED: ?
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -12,45 +14,27 @@
 #include <efi_defs.h>
 //------------------------------------------------------------------------------
 
-#define EFI_LEGACY_REGION2_PROTOCOL_GUID    { 0x70101EAF, 0x0085, 0x440C, { 0xB3, 0x56, 0x8E, 0xE3, 0x6F, 0xEF, 0x24, 0xF0 } }
+#define EFI_LEGACY_REGION_PROTOCOL_GUID     { 0x0FC9013A, 0x0568, 0x4BA9, { 0x9B, 0x7E, 0xC9, 0xC3, 0x90, 0xA6, 0x60, 0x9B } }
 
 //------------------------------------------------------------------------------
 
-typedef enum _EFI_LEGACY_REGION_ATTRIBUTE {
-    LegacyRegionDecoded,
-    LegacyRegionNotDecoded,
-    LegacyRegionWriteEnabled,
-    LegacyRegionWriteDisabled,
-    LegacyRegionBootLocked,
-    LegacyRegionNotLocked
-} EFI_LEGACY_REGION_ATTRIBUTE;
-
-typedef struct _EFI_LEGACY_REGION_DESCRIPTOR {
-    UINT32                             Start;
-    UINT32                             Length;
-    EFI_LEGACY_REGION_ATTRIBUTE        Attribute;
-    UINT32                             Granularity;
-} EFI_LEGACY_REGION_DESCRIPTOR;
-
-struct _EFI_LEGACY_REGION2_PROTOCOL;
-typedef struct _EFI_LEGACY_REGION2_PROTOCOL EFI_LEGACY_REGION2_PROTOCOL;
+struct _EFI_LEGACY_REGION_PROTOCOL;
+typedef struct _EFI_LEGACY_REGION_PROTOCOL EFI_LEGACY_REGION_PROTOCOL;
 
 //------------------------------------------------------------------------------
 
-typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION2_DECODE)(IN EFI_LEGACY_REGION2_PROTOCOL *This, IN UINT32 Start, IN UINT32 Length, OUT UINT32 *Granularity, IN BOOLEAN *On);
-typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION2_LOCK)(IN EFI_LEGACY_REGION2_PROTOCOL *This, IN UINT32 Start, IN UINT32 Length, OUT UINT32 *Granularity);
-typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION2_BOOT_LOCK)(IN EFI_LEGACY_REGION2_PROTOCOL *This, IN UINT32 Start, IN UINT32 Length, OUT UINT32 *Granularity);
-typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION2_UNLOCK)(IN EFI_LEGACY_REGION2_PROTOCOL *This, IN UINT32 Start, IN UINT32 Length, OUT UINT32 *Granularity);
-typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION_GET_INFO)(IN EFI_LEGACY_REGION2_PROTOCOL *This, OUT UINT32 *DescriptorCount, OUT EFI_LEGACY_REGION_DESCRIPTOR **Descriptor);
+typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION_DECODE)(IN EFI_LEGACY_REGION_PROTOCOL *This, IN UINT32 Start, IN UINT32 Length, IN BOOLEAN *On);
+typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION_LOCK)(IN EFI_LEGACY_REGION_PROTOCOL *This, IN UINT32 Start, IN UINT32 Length, OUT UINT32 *Granularity OPTIONAL);
+typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION_BOOT_LOCK)(IN EFI_LEGACY_REGION_PROTOCOL *This, IN UINT32 Start, IN UINT32 Length, OUT UINT32 *Granularity OPTIONAL);
+typedef EFI_STATUS (EFIAPI *EFI_LEGACY_REGION_UNLOCK)(IN EFI_LEGACY_REGION_PROTOCOL *This, IN UINT32 Start, IN UINT32 Length, OUT UINT32 *Granularity OPTIONAL);
 
 //------------------------------------------------------------------------------
 
-struct _EFI_LEGACY_REGION2_PROTOCOL {
-    EFI_LEGACY_REGION2_DECODE          Decode;
-    EFI_LEGACY_REGION2_LOCK            Lock;
-    EFI_LEGACY_REGION2_BOOT_LOCK       BootLock;
-    EFI_LEGACY_REGION2_UNLOCK          UnLock;
-    EFI_LEGACY_REGION_GET_INFO         GetInfo;
+struct _EFI_LEGACY_REGION_PROTOCOL {
+    EFI_LEGACY_REGION_DECODE           Decode;
+    EFI_LEGACY_REGION_LOCK             Lock;
+    EFI_LEGACY_REGION_BOOT_LOCK        BootLock;
+    EFI_LEGACY_REGION_UNLOCK           UnLock;
 };
 
 //------------------------------------------------------------------------------

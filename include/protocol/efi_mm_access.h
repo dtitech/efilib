@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Management Mode Access Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -33,6 +34,7 @@
 
 struct _EFI_MM_ACCESS_PROTOCOL ;
 typedef struct _EFI_MM_ACCESS_PROTOCOL EFI_MM_ACCESS_PROTOCOL;
+typedef struct _EFI_MM_ACCESS_PROTOCOL EFI_SMM_ACCESS2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

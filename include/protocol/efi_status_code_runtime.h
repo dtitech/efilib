@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Status Code Runtime Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

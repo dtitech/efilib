@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI HII Image Protocol
+// ADDED: UEFI 2.1
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -42,8 +43,6 @@ typedef struct _EFI_IMAGE_OUTPUT {
         EFI_GRAPHICS_OUTPUT_PROTOCOL       *Screen;
     } Image;
 } EFI_IMAGE_OUTPUT;
-
-//------------------------------------------------------------------------------
 
 struct _EFI_HII_IMAGE_PROTOCOL;
 typedef struct _EFI_HII_IMAGE_PROTOCOL EFI_HII_IMAGE_PROTOCOL;

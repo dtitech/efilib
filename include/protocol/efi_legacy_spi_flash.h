@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Legacy SPI Flash Protocol
+// ADDED: PI 1.6
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

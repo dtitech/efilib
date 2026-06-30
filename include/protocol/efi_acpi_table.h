@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI ACPI Table Protocol
+// ADDED: UEFI 2.1
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

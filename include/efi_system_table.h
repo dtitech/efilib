@@ -10,22 +10,34 @@
 #define _H_EFI_SYSTEM_TABLE
 //------------------------------------------------------------------------------
 #include <efi_defs.h>
-#include <efi_configuration_table.h>
+#include <guid/efi_configuration_table.h>
 #include <protocol/efi_simple_text_input.h>
 #include <protocol/efi_simple_text_output.h>
 #include <efi_runtime_services.h>
 #include <efi_boot_services.h>
 //------------------------------------------------------------------------------
 
-#define SAL_SYSTEM_TABLE_GUID               { 0xEB9D2D32, 0x2D88, 0x11D3, { 0x9A, 0x16, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
-#define MPS_TABLE_GUID                      { 0xEB9D2D2F, 0x2D88, 0x11D3, { 0x9A, 0x16, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
-
 #define EFI_SYSTEM_TABLE_SIGNATURE          0x5453595320494249llu
 #define EFI_SYSTEM_TABLE_REVISION           EFI_2_110_SPECIFICATION_VERSION
 
 //------------------------------------------------------------------------------
 
-typedef struct _EFI_SYSTEM_TABLE {
+typedef struct _EFI_SYSTEM_TABLE_POINTER {
+    UINT64                   Signature;
+    EFI_PHYSICAL_ADDRESS     EfiSystemTableBase;
+    UINT32                   Crc32;
+} EFI_SYSTEM_TABLE_POINTER;
+
+struct _EFI_SYSTEM_TABLE;
+typedef struct _EFI_SYSTEM_TABLE EFI_SYSTEM_TABLE;
+
+//------------------------------------------------------------------------------
+
+typedef EFI_STATUS (EFIAPI *EFI_IMAGE_ENTRY_POINT)(IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *SystemTable);
+
+//------------------------------------------------------------------------------
+
+struct _EFI_SYSTEM_TABLE {
     EFI_TABLE_HEADER                        Hdr;
     CHAR16                                 *FirmwareVendor;
     UINT32                                  FirmwareRevision;
@@ -39,7 +51,7 @@ typedef struct _EFI_SYSTEM_TABLE {
     EFI_BOOT_SERVICES                      *BootServices;
     UINTN                                   NumberOfTableEntries;
     EFI_CONFIGURATION_TABLE                *ConfigurationTable;
-} EFI_SYSTEM_TABLE;
+};
 
 //------------------------------------------------------------------------------
 #endif // _H_EFI_SYSTEM_TABLE

@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Firmware Volume Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -9,7 +10,7 @@
 #ifndef _H_EFI_FIRMWARE_VOLUME_PROTOCOL
 #define _H_EFI_FIRMWARE_VOLUME_PROTOCOL
 //------------------------------------------------------------------------------
-#include <guid/efi_firmware_file_system.h>
+#include <defs/efi_firmware_file_system.h>
 //------------------------------------------------------------------------------
 
 #define EFI_FIRMWARE_VOLUME_PROTOCOL_GUID   { 0x389F751F, 0x1838, 0x4388, { 0x83, 0x90, 0xCD, 0x81, 0x54, 0xBD, 0x27, 0xF8 } }

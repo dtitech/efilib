@@ -176,9 +176,19 @@ CHAR16 * EFIAPI _F_StrUToWD(const CHAR8 *In);
 UINTN EFIAPI _F_StrCatA(CHAR8 *Str1, UINTN Count, const CHAR8 *Str2);
 UINTN EFIAPI _F_StrCatW(CHAR16 *Str1, UINTN Count, const CHAR16 *Str2);
 
+// Append second string to first string, if string is not empty separate with Sep,
+// Count is size of output buffer in elements including NUL
+UINTN EFIAPI _F_StrCatSA(CHAR8 *Str1, UINTN Count, CHAR8 Sep, const CHAR8 *Str2);
+UINTN EFIAPI _F_StrCatSW(CHAR16 *Str1, UINTN Count, CHAR16 Sep, const CHAR16 *Str2);
+
 // Concatenate first and second strings to newly allocated buffer
 CHAR8 * EFIAPI _F_StrCatAD(const CHAR8 *Str1, const CHAR8 *Str2);
 CHAR16 * EFIAPI _F_StrCatWD(const CHAR16 *Str1, const CHAR16 *Str2);
+
+// Concatenate first and second strings to newly allocated buffer,
+// if Str1 is not empty separate with Sep
+CHAR8 * EFIAPI _F_StrCatSAD(const CHAR8 *Str1, CHAR8 Sep, const CHAR8 *Str2);
+CHAR16 * EFIAPI _F_StrCatSWD(const CHAR16 *Str1, CHAR16 Sep, const CHAR16 *Str2);
 
 //------------------------------------------------------------------------------
 #endif // _H_EFILIB_STR

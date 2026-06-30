@@ -11,7 +11,7 @@
 //------------------------------------------------------------------------------
 #include <pi/pi_def.h>
 #include <efi_boot_services.h>
-#include <efi_configuration_table.h>
+#include <guid/efi_configuration_table.h>
 #include <protocol/efi_mp_services.h>
 #include <protocol/efi_mm_cpu_io.h>
 //------------------------------------------------------------------------------

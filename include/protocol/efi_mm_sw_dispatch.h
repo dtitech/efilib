@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Management Mode SW Dispatch Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -28,6 +29,7 @@ typedef struct _EFI_MM_SW_REGISTER_CONTEXT {
 
 struct _EFI_MM_SW_DISPATCH_PROTOCOL;
 typedef struct _EFI_MM_SW_DISPATCH_PROTOCOL EFI_MM_SW_DISPATCH_PROTOCOL;
+typedef struct _EFI_MM_SW_DISPATCH_PROTOCOL EFI_SMM_SW_DISPATCH2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

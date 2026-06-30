@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Management Mode Periodic Timer Dispatch Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -27,6 +28,7 @@ typedef struct _EFI_MM_PERIODIC_TIMER_CONTEXT {
 
 struct _EFI_MM_PERIODIC_TIMER_DISPATCH_PROTOCOL;
 typedef struct _EFI_MM_PERIODIC_TIMER_DISPATCH_PROTOCOL EFI_MM_PERIODIC_TIMER_DISPATCH_PROTOCOL;
+typedef struct _EFI_MM_PERIODIC_TIMER_DISPATCH_PROTOCOL EFI_SMM_PERIODIC_TIMER_DISPATCH2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

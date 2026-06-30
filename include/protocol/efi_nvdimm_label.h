@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI NVDIMM Label Protocol
+// ADDED: UEFI 2.7
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -77,8 +78,6 @@ typedef struct _EFI_NVDIMM_LABEL_SET_COOKIE_INFO {
         UINT8      Reserved[31];
     } Mapping[1];
 } EFI_NVDIMM_LABEL_SET_COOKIE_INFO;
-
-//------------------------------------------------------------------------------
 
 struct  _EFI_NVDIMM_LABEL_PROTOCOL;
 typedef struct _EFI_NVDIMM_LABEL_PROTOCOL EFI_NVDIMM_LABEL_PROTOCOL;

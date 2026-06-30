@@ -22,7 +22,25 @@
 #define PI_1_20_SPECIFICATION_VERSION       ((1 << 16) | (20))
 #define PI_1_10_SPECIFICATION_VERSION       ((1 << 16) | (10))
 #define PI_1_00_SPECIFICATION_VERSION       ((1 << 16) | (00))
+#define PI_0_90_SPECIFICATION_VERSION       ((0 << 16) | (90))
 #define PI_SPECIFICATION_VERSION            PI_1_90_SPECIFICATION_VERSION
+
+// Hardware state
+#define EFI_MMRAM_OPEN                      0x00000001
+#define EFI_MMRAM_CLOSED                    0x00000002
+#define EFI_MMRAM_LOCKED                    0x00000004
+// Capability
+#define EFI_CACHEABLE                       0x00000008
+// Logical usage
+#define EFI_ALLOCATED                       0x00000010
+// Directive prior to usage
+#define EFI_NEEDS_TESTING                   0x00000020
+#define EFI_NEEDS_ECC_INITIALIZATION        0x00000040
+
+// For backward compatibility
+#define EFI_SMRAM_OPEN EFI_MMRAM_OPEN
+#define EFI_SMRAM_CLOSED EFI_MMRAM_CLOSED
+#define EFI_SMRAM_LOCKED EFI_MMRAM_LOCKED
 
 //------------------------------------------------------------------------------
 

@@ -12,7 +12,7 @@
 #include <efi_runtime_services.h>
 //------------------------------------------------------------------------------
 
-#define EFI_MEMORY_RANGE_CAPSULE_GUID  { 0xde9f0ec, 0x88b6, 0x428f, { 0x97, 0x7a, 0x25, 0x8f, 0x1d, 0xe, 0x5e, 0x72 } }
+#define EFI_MEMORY_RANGE_CAPSULE_GUID  { 0xDE9F0EC, 0x88B6, 0x428F, { 0x97, 0x7A, 0x25, 0x8F, 0x1D, 0xE, 0x5E, 0x72 } }
 
 //------------------------------------------------------------------------------
 
@@ -31,7 +31,7 @@ typedef struct _EFI_MEMORY_RANGE_CAPSULE {
 typedef struct _EFI_MEMORY_RANGE_CAPSULE_RESULT {
     UINT64                        FirmwareMemoryRequirement;
     UINT64                        NumberOfMemoryRanges;
-} EFI_MEMORY_RANGE_CAPSULE_RESULT
+} EFI_MEMORY_RANGE_CAPSULE_RESULT;
 
 //------------------------------------------------------------------------------
 #endif // _H_EFI_CAPSULE

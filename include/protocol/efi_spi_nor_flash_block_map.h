@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI SPI NOR Flash Block Map Protocol
+// ADDED: PI 1.9
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

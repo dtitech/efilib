@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Simple Pointer Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -32,15 +33,15 @@ typedef struct EFI_SIMPLE_POINTER_STATE {
     BOOLEAN                                 RightButton;
 } EFI_SIMPLE_POINTER_STATE;
 
-//------------------------------------------------------------------------------
-
 struct _EFI_SIMPLE_POINTER_PROTOCOL;
 typedef struct _EFI_SIMPLE_POINTER_PROTOCOL EFI_SIMPLE_POINTER_PROTOCOL;
 
 //------------------------------------------------------------------------------
 
-typedef EFI_STATUS (EFIAPI *EFI_SIMPLE_POINTER_RESET) (IN EFI_SIMPLE_POINTER_PROTOCOL *This, IN BOOLEAN ExtendedVerification);
-typedef EFI_STATUS (EFIAPI *EFI_SIMPLE_POINTER_GET_STATE) (IN EFI_SIMPLE_POINTER_PROTOCOL *This, OUT EFI_SIMPLE_POINTER_STATE *State);
+typedef EFI_STATUS (EFIAPI *EFI_SIMPLE_POINTER_RESET)(IN EFI_SIMPLE_POINTER_PROTOCOL *This, IN BOOLEAN ExtendedVerification);
+typedef EFI_STATUS (EFIAPI *EFI_SIMPLE_POINTER_GET_STATE)(IN EFI_SIMPLE_POINTER_PROTOCOL *This, OUT EFI_SIMPLE_POINTER_STATE *State);
+
+//------------------------------------------------------------------------------
 
 struct _EFI_SIMPLE_POINTER_PROTOCOL {
     EFI_SIMPLE_POINTER_RESET                Reset;

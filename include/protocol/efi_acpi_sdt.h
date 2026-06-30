@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI ACPI SDT Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -9,18 +10,11 @@
 #ifndef _H_EFI_ACPI_SDT_PROTOCOL
 #define _H_EFI_ACPI_SDT_PROTOCOL
 //------------------------------------------------------------------------------
-#include <efi_defs.h>
+#include <protocol/efi_acpi_support.h>
 #include <acpi/acpi.h>
 //------------------------------------------------------------------------------
 
 #define EFI_ACPI_SDT_PROTOCOL_GUID          { 0xEB97088E, 0xCFDF, 0x49C6, { 0xBE, 0x4B, 0xD9, 0x06, 0xA5, 0xB2, 0x0E, 0x86 } }
-
-#define EFI_ACPI_TABLE_VERSION_NONE         (1 << 0)
-#define EFI_ACPI_TABLE_VERSION_1_0B         (1 << 1)
-#define EFI_ACPI_TABLE_VERSION_2_0          (1 << 2)
-#define EFI_ACPI_TABLE_VERSION_3_0          (1 << 3)
-#define EFI_ACPI_TABLE_VERSION_4_0          (1 << 4)
-#define EFI_ACPI_TABLE_VERSION_5_0          (1 << 5)
 
 #define EFI_ACPI_DATA_TYPE_NONE             0
 #define EFI_ACPI_DATA_TYPE_OPCODE           1
@@ -35,7 +29,6 @@
 typedef ACPI_DESCRIPTION_HEADER   EFI_ACPI_SDT_HEADER;
 
 typedef VOID      *EFI_ACPI_HANDLE;
-typedef UINT32     EFI_ACPI_TABLE_VERSION;
 typedef UINT32     EFI_ACPI_DATA_TYPE;
 
 struct _EFI_ACPI_SDT_PROTOCOL;

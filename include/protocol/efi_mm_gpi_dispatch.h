@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Management Mode General Purpose Input Dispatch Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -22,6 +23,7 @@ typedef struct _EFI_MM_GPI_REGISTER_CONTEXT {
 
 struct _EFI_MM_GPI_DISPATCH_PROTOCOL;
 typedef struct _EFI_MM_GPI_DISPATCH_PROTOCOL EFI_MM_GPI_DISPATCH_PROTOCOL;
+typedef struct _EFI_MM_GPI_DISPATCH_PROTOCOL EFI_MM_GPI_DISPATCH2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

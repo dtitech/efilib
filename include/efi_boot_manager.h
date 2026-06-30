@@ -16,6 +16,7 @@
 // Attributes
 #define LOAD_OPTION_ACTIVE                  0x00000001
 #define LOAD_OPTION_FORCE_RECONNECT         0x00000002
+#define LOAD_OPTION_GRAPHICS                0x00000004 // DEPRECATED: UEFI 2.1B
 #define LOAD_OPTION_HIDDEN                  0x00000008
 #define LOAD_OPTION_CATEGORY                0x00001F00
 

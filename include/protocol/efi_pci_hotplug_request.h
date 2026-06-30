@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI PCI Hot Plug Request Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

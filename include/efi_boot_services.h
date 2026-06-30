@@ -17,58 +17,35 @@
 #undef CreateEventEx
 //------------------------------------------------------------------------------
 
-#define EVT_TIMER                           0x80000000
-#define EVT_RUNTIME                         0x40000000
-#define EVT_NOTIFY_WAIT                     0x00000100
-#define EVT_NOTIFY_SIGNAL                   0x00000200
-#define EVT_SIGNAL_EXIT_BOOT_SERVICES       0x00000201
-#define EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE   0x00000202
+#define EFI_BOOT_SERVICES_SIGNATURE              0x56524553544f4f42
+#define EFI_BOOT_SERVICES_REVISION               EFI_SPECIFICATION_VERSION
 
-#define TPL_APPLICATION                     4
-#define TPL_CALLBACK                        8
-#define TPL_NOTIFY                          16
-#define TPL_HIGH_LEVEL                      31
+#define EVT_TIMER                                0x80000000
+#define EVT_RUNTIME                              0x40000000
+#define EVT_NOTIFY_WAIT                          0x00000100
+#define EVT_NOTIFY_SIGNAL                        0x00000200
+#define EVT_SIGNAL_EXIT_BOOT_SERVICES            0x00000201
+#define EVT_SIGNAL_VIRTUAL_ADDRESS_CHANGE        0x00000202
 
-#define EFI_OPEN_PROTOCOL_BY_HANDLE_PROTOCOL 0x00000001
-#define EFI_OPEN_PROTOCOL_GET_PROTOCOL      0x00000002
-#define EFI_OPEN_PROTOCOL_TEST_PROTOCOL     0x00000004
-#define EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER 0x00000008
-#define EFI_OPEN_PROTOCOL_BY_DRIVER         0x00000010
-#define EFI_OPEN_PROTOCOL_EXCLUSIVE         0x00000020
+#define TPL_APPLICATION                          4
+#define TPL_CALLBACK                             8
+#define TPL_NOTIFY                               16
+#define TPL_HIGH_LEVEL                           31
 
-typedef VOID (EFIAPI *EFI_EVENT_NOTIFY)(IN EFI_EVENT Event, IN VOID *Context);
+#define EFI_OPEN_PROTOCOL_BY_HANDLE_PROTOCOL     0x00000001
+#define EFI_OPEN_PROTOCOL_GET_PROTOCOL           0x00000002
+#define EFI_OPEN_PROTOCOL_TEST_PROTOCOL          0x00000004
+#define EFI_OPEN_PROTOCOL_BY_CHILD_CONTROLLER    0x00000008
+#define EFI_OPEN_PROTOCOL_BY_DRIVER              0x00000010
+#define EFI_OPEN_PROTOCOL_EXCLUSIVE              0x00000020
+
+//------------------------------------------------------------------------------
 
 typedef enum _EFI_TIMER_DELAY {
     TimerCancel,
     TimerPeriodic,
     TimerRelative
 } EFI_TIMER_DELAY;
-
-typedef enum _EFI_ALLOCATE_TYPE {
-    AllocateAnyPages,
-    AllocateMaxAddress,
-    AllocateAddress,
-    MaxAllocateType
-} EFI_ALLOCATE_TYPE;
-
-typedef enum _EFI_MEMORY_TYPE {
-    EfiReservedMemoryType,
-    EfiLoaderCode,
-    EfiLoaderData,
-    EfiBootServicesCode,
-    EfiBootServicesData,
-    EfiRuntimeServicesCode,
-    EfiRuntimeServicesData,
-    EfiConventionalMemory,
-    EfiUnusableMemory,
-    EfiACPIReclaimMemory,
-    EfiACPIMemoryNVS,
-    EfiMemoryMappedIO,
-    EfiMemoryMappedIOPortSpace,
-    EfiPalCode,
-    EfiPersistentMemory,
-    EfiMaxMemoryType
-} EFI_MEMORY_TYPE;
 
 typedef enum _EFI_INTERFACE_TYPE {
     EFI_NATIVE_INTERFACE
@@ -87,7 +64,9 @@ typedef struct _EFI_OPEN_PROTOCOL_INFORMATION_ENTRY {
     UINT32                                  OpenCount;
 } EFI_OPEN_PROTOCOL_INFORMATION_ENTRY;
 
-typedef struct _EFI_SYSTEM_TABLE EFI_SYSTEM_TABLE;
+//------------------------------------------------------------------------------
+
+typedef VOID (EFIAPI *EFI_EVENT_NOTIFY)(IN EFI_EVENT Event, IN VOID *Context);
 
 typedef EFI_TPL (EFIAPI *EFI_RAISE_TPL)(IN EFI_TPL NewTpl);
 typedef VOID (EFIAPI *EFI_RESTORE_TPL)(IN EFI_TPL OldTpl);
@@ -114,7 +93,6 @@ typedef EFI_STATUS (EFIAPI *EFI_IMAGE_LOAD)(IN BOOLEAN BootPolicy, IN EFI_HANDLE
 typedef EFI_STATUS (EFIAPI *EFI_IMAGE_START)(IN EFI_HANDLE ImageHandle, OUT UINTN *ExitDataSize, OUT CHAR16 **ExitData);
 typedef EFI_STATUS (EFIAPI *EFI_EXIT)(IN EFI_HANDLE ImageHandle, IN EFI_STATUS ExitStatus, IN UINTN ExitDataSize, IN CHAR16 *ExitData);
 typedef EFI_STATUS (EFIAPI *EFI_IMAGE_UNLOAD)(IN EFI_HANDLE ImageHandle);
-typedef EFI_STATUS (EFIAPI *EFI_IMAGE_ENTRY_POINT)(IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *SystemTable);
 typedef EFI_STATUS (EFIAPI *EFI_EXIT_BOOT_SERVICES)(IN EFI_HANDLE ImageHandle, IN UINTN MapKey);
 typedef EFI_STATUS (EFIAPI *EFI_GET_NEXT_MONOTONIC_COUNT)(OUT UINT64 *Count);
 typedef EFI_STATUS (EFIAPI *EFI_STALL)(IN UINTN Microseconds);
@@ -133,6 +111,8 @@ typedef EFI_STATUS (EFIAPI *EFI_CALCULATE_CRC32)(IN VOID *Data, IN UINTN DataSiz
 typedef VOID (EFIAPI *EFI_COPY_MEM)(IN VOID *Destination, IN VOID *Source, IN UINTN Length);
 typedef VOID (EFIAPI *EFI_SET_MEM)(IN VOID *Buffer, IN UINTN Size, IN UINT8 Value);
 typedef EFI_STATUS (EFIAPI *EFI_CREATE_EVENT_EX)(IN UINT32 Type, IN EFI_TPL NotifyTpl, IN EFI_EVENT_NOTIFY NotifyFunction, IN VOID *NotifyContext, IN EFI_GUID *EventGroup, OUT EFI_EVENT *Event);
+
+//------------------------------------------------------------------------------
 
 typedef struct _EFI_BOOT_SERVICES {
     EFI_TABLE_HEADER                        Hdr;
@@ -166,6 +146,7 @@ typedef struct _EFI_BOOT_SERVICES {
     EFI_GET_NEXT_MONOTONIC_COUNT            GetNextMonotonicCount;
     EFI_STALL                               Stall;
     EFI_SET_WATCHDOG_TIMER                  SetWatchdogTimer;
+    // EFI 1.10
     EFI_CONNECT_CONTROLLER                  ConnectController;
     EFI_DISCONNECT_CONTROLLER               DisconnectController;
     EFI_OPEN_PROTOCOL                       OpenProtocol;
@@ -179,6 +160,7 @@ typedef struct _EFI_BOOT_SERVICES {
     EFI_CALCULATE_CRC32                     CalculateCrc32;
     EFI_COPY_MEM                            CopyMem;
     EFI_SET_MEM                             SetMem;
+    // UEFI 2.0
     EFI_CREATE_EVENT_EX                     CreateEventEx;
 } EFI_BOOT_SERVICES;
 

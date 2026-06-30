@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Unicode Collation Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -13,6 +14,8 @@
 //------------------------------------------------------------------------------
 
 #define EFI_UNICODE_COLLATION_PROTOCOL_GUID  { 0x1D85CD7F, 0xF43D, 0x11D2, { 0x9A, 0x0C, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
+
+// UEFI 2.X
 #define EFI_UNICODE_COLLATION_PROTOCOL2_GUID { 0xA4C751FC, 0x23AE, 0x4C3E, { 0x92, 0xE9, 0x49, 0x64, 0xCF, 0x63, 0xF3, 0x49 } }
 
 //------------------------------------------------------------------------------

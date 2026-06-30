@@ -1,6 +1,8 @@
 //------------------------------------------------------------------------------
 // @file
-// EFI USB2 HC Protocol
+// EFI USB2 Host Controller Protocol
+// ADDED: UEFI 2.0
+// Replaces EFI_USB_HC_PROTOCOL
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -9,8 +11,7 @@
 #ifndef _H_EFI_USB2_HC_PROTOCOL
 #define _H_EFI_USB2_HC_PROTOCOL
 //------------------------------------------------------------------------------
-#include <efi_defs.h>
-#include <protocol/efi_usb_io.h>
+#include <protocol/efi_usb_hc.h>
 //------------------------------------------------------------------------------
 
 #define EFI_USB2_HC_PROTOCOL_GUID      { 0x3E745226, 0x9818, 0x45B6, { 0xA2, 0xAC, 0xD7, 0xCD, 0x0E, 0x8B, 0xA2, 0xBC } }
@@ -20,8 +21,6 @@
 #define EFI_USB_SPEED_HIGH                  0x0002
 #define EFI_USB_SPEED_SUPER                 0x0003
 
-#define EFI_USB_HC_RESET_GLOBAL             0x0001
-#define EFI_USB_HC_RESET_HOST_CONTROLLER    0x0002
 #define EFI_USB_HC_RESET_GLOBAL_WITH_DEBUG  0x0004
 #define EFI_USB_HC_RESET_HOST_WITH_DEBUG    0x0008
 
@@ -30,55 +29,20 @@
 #define EFI_USB_MAX_ISO_BUFFER_NUM1         2
 
 // EFI_USB_PORT_STATUS.PortStatus bit definition
-#define USB_PORT_STAT_CONNECTION       0x0001
-#define USB_PORT_STAT_ENABLE           0x0002
-#define USB_PORT_STAT_SUSPEND          0x0004
-#define USB_PORT_STAT_OVERCURRENT      0x0008
-#define USB_PORT_STAT_RESET            0x0010
-#define USB_PORT_STAT_POWER            0x0100
-#define USB_PORT_STAT_LOW_SPEED        0x0200
-#define USB_PORT_STAT_HIGH_SPEED       0x0400
-#define USB_PORT_STAT_SUPER_SPEED      0x0800
-#define USB_PORT_STAT_OWNER            0x2000
+// inherits from EFI_USB_HC_PROTOCOL
+#define USB_PORT_STAT_HIGH_SPEED            0x0400
+#define USB_PORT_STAT_SUPER_SPEED           0x0800
+#define USB_PORT_STAT_OWNER                 0x2000
 
 // EFI_USB_PORT_STATUS.PortChangeStatus bit definition
-#define USB_PORT_STAT_C_CONNECTION     0x0001
-#define USB_PORT_STAT_C_ENABLE         0x0002
-#define USB_PORT_STAT_C_SUSPEND        0x0004
-#define USB_PORT_STAT_C_OVERCURRENT    0x0008
-#define USB_PORT_STAT_C_RESET          0x0010
+// inherits from EFI_USB_HC_PROTOCOL
 
 //------------------------------------------------------------------------------
 
-typedef enum _EFI_USB_HC_STATE {
-    EfiUsbHcStateHalt,
-    EfiUsbHcStateOperational,
-    EfiUsbHcStateSuspend,
-    EfiUsbHcStateMaximum
-} EFI_USB_HC_STATE;
-
-typedef enum _EFI_USB_PORT_FEATURE {
-    EfiUsbPortEnable             = 1,
-    EfiUsbPortSuspend            = 2,
-    EfiUsbPortReset              = 4,
-    EfiUsbPortPower              = 8,
-    EfiUsbPortOwner              = 13,
-    EfiUsbPortConnectChange      = 16,
-    EfiUsbPortEnableChange       = 17,
-    EfiUsbPortSuspendChange      = 18,
-    EfiUsbPortOverCurrentChange  = 19,
-    EfiUsbPortResetChange        = 20
-} EFI_USB_PORT_FEATURE;
-
 typedef struct _EFI_USB2_HC_TRANSACTION_TRANSLATOR {
-    UINT8                    TranslatorHubAddress;
-    UINT8                    TranslatorPortNumber;
+    UINT8                         TranslatorHubAddress;
+    UINT8                         TranslatorPortNumber;
  } EFI_USB2_HC_TRANSACTION_TRANSLATOR;
-
-typedef struct _EFI_USB_PORT_STATUS {
-    UINT16                   PortStatus;
-    UINT16                   PortChangeStatus;
-} EFI_USB_PORT_STATUS;
 
 struct _EFI_USB2_HC_PROTOCOL;
 typedef struct _EFI_USB2_HC_PROTOCOL EFI_USB2_HC_PROTOCOL;
@@ -94,7 +58,7 @@ typedef EFI_STATUS (EFIAPI *EFI_USB2_HC_PROTOCOL_BULK_TRANSFER)(IN EFI_USB2_HC_P
 typedef EFI_STATUS (EFIAPI *EFI_USB2_HC_PROTOCOL_ASYNC_INTERRUPT_TRANSFER)(IN EFI_USB2_HC_PROTOCOL *This, IN UINT8 DeviceAddress, IN UINT8 EndPointAddress, IN UINT8 DeviceSpeed, IN UINTN MaximumPacketLength, IN BOOLEAN IsNewTransfer, IN OUT UINT8 *DataToggle, IN UINTN PollingInterval OPTIONAL, IN UINTN DataLength OPTIONAL, IN EFI_USB2_HC_TRANSACTION_TRANSLATOR *Translator OPTIONAL, IN EFI_ASYNC_USB_TRANSFER_CALLBACK CallBackFunction OPTIONAL, IN VOID *Context OPTIONAL);
 typedef EFI_STATUS (EFIAPI *EFI_USB2_HC_PROTOCOL_SYNC_INTERRUPT_TRANSFER)(IN EFI_USB2_HC_PROTOCOL *This, IN UINT8 DeviceAddress, IN UINT8 EndPointAddress, IN UINT8 DeviceSpeed, IN UINTN MaximumPacketLength, IN OUT VOID *Data, IN OUT UINTN *DataLength, IN OUT UINT8 *DataToggle, IN UINTN TimeOut, IN EFI_USB2_HC_TRANSACTION_TRANSLATOR *Translator, OUT UINT32 *TransferResult);
 typedef EFI_STATUS (EFIAPI *EFI_USB2_HC_PROTOCOL_ISOCHRONOUS_TRANSFER)(IN EFI_USB2_HC_PROTOCOL *This, IN UINT8 DeviceAddress, IN UINT8 EndPointAddress, IN UINT8 DeviceSpeed, IN UINTN MaximumPacketLength, IN UINT8 DataBuffersNumber, IN OUT VOID *Data[EFI_USB_MAX_ISO_BUFFER_NUM], IN UINTN DataLength, IN EFI_USB2_HC_TRANSACTION_TRANSLATOR *Translator, OUT UINT32 *TransferResult);
-typedef EFI_STATUS (EFIAPI * EFI_USB2_HC_PROTOCOL_ASYNC_ISOCHRONOUS_TRANSFER)(IN EFI_USB2_HC_PROTOCOL *This, IN UINT8 DeviceAddress, IN UINT8 EndPointAddress, IN UINT8 DeviceSpeed, IN UINTN MaximumPacketLength, IN UINT8 DataBuffersNumber, IN OUT VOID *Data[EFI_USB_MAX_ISO_BUFFER_NUM], IN UINTN DataLength, IN EFI_USB2_HC_TRANSACTION_TRANSLATOR  *Translator, IN EFI_ASYNC_USB_TRANSFER_CALLBACK IsochronousCallBack, IN VOID *Context OPTIONAL);
+typedef EFI_STATUS (EFIAPI *EFI_USB2_HC_PROTOCOL_ASYNC_ISOCHRONOUS_TRANSFER)(IN EFI_USB2_HC_PROTOCOL *This, IN UINT8 DeviceAddress, IN UINT8 EndPointAddress, IN UINT8 DeviceSpeed, IN UINTN MaximumPacketLength, IN UINT8 DataBuffersNumber, IN OUT VOID *Data[EFI_USB_MAX_ISO_BUFFER_NUM], IN UINTN DataLength, IN EFI_USB2_HC_TRANSACTION_TRANSLATOR  *Translator, IN EFI_ASYNC_USB_TRANSFER_CALLBACK IsochronousCallBack, IN VOID *Context OPTIONAL);
 typedef EFI_STATUS (EFIAPI *EFI_USB2_HC_PROTOCOL_GET_ROOTHUB_PORT_STATUS)(IN EFI_USB2_HC_PROTOCOL *This, IN UINT8 PortNumber, OUT EFI_USB_PORT_STATUS *PortStatus);
 typedef EFI_STATUS (EFIAPI *EFI_USB2_HC_PROTOCOL_SET_ROOTHUB_PORT_FEATURE)(IN EFI_USB2_HC_PROTOCOL *This, IN UINT8 PortNumber, IN EFI_USB_PORT_FEATURE PortFeature);
 typedef EFI_STATUS (EFIAPI *EFI_USB2_HC_PROTOCOL_CLEAR_ROOTHUB_PORT_FEATURE)(IN EFI_USB2_HC_PROTOCOL *This, IN UINT8 PortNumber, IN EFI_USB_PORT_FEATURE PortFeature);

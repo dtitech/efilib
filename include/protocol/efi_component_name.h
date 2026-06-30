@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Component Name Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -13,13 +14,11 @@
 //------------------------------------------------------------------------------
 
 #define EFI_COMPONENT_NAME_PROTOCOL_GUID  { 0x107A772C, 0xD5E1, 0x11D4, { 0x9A, 0x46, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
-#define EFI_COMPONENT_NAME2_PROTOCOL_GUID { 0x6A7A5CFF, 0xE8D9, 0x4F70, { 0xBA, 0xDA, 0x75, 0xAB, 0x30, 0x25, 0xCE, 0x14 } }
 
 //------------------------------------------------------------------------------
 
 struct _EFI_COMPONENT_NAME_PROTOCOL;
 typedef struct _EFI_COMPONENT_NAME_PROTOCOL EFI_COMPONENT_NAME_PROTOCOL;
-typedef struct _EFI_COMPONENT_NAME_PROTOCOL EFI_COMPONENT_NAME2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Serial IO Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -17,7 +18,7 @@
 #define EFI_SERIAL_TERMINAL_DEVICE_TYPE_GUID { 0x6AD9A60F, 0x5815, 0x4C7C, { 0x8A, 0x10, 0x50, 0x53, 0xD2, 0xBF, 0x7A, 0x1B } }
 
 #define EFI_SERIAL_IO_PROTOCOL_REVISION     0x00010000
-#define EFI_SERIAL_IO_PROTOCOL_REVISION1p1  0x00010001
+#define EFI_SERIAL_IO_PROTOCOL_REVISION1p1  0x00010001 // ADDED: UEFI 2.8
 
 // Control bits
 #define EFI_SERIAL_CLEAR_TO_SEND                0x0010

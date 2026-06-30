@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI HII Config Access Protocol
+// ADDED: UEFI 2.1
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -89,10 +90,8 @@ typedef union _EFI_IFR_TYPE_VALUE {
     EFI_HII_DATE        date;          // EFI_IFR_TYPE_DATE
     EFI_STRING_ID       string;        // EFI_IFR_TYPE_STRING,EFI_IFR_TYPE_ACTION
     EFI_HII_REF         ref;           // EFI_IFR_TYPE_REF
-//    UINT8               buffer[];     // EFI_IFR_TYPE_BUFFER
+    UINT8               buffer[0];     // EFI_IFR_TYPE_BUFFER
 } EFI_IFR_TYPE_VALUE;
-
-//------------------------------------------------------------------------------
 
 struct _EFI_HII_CONFIG_ACCESS_PROTOCOL;
 typedef struct _EFI_HII_CONFIG_ACCESS_PROTOCOL EFI_HII_CONFIG_ACCESS_PROTOCOL;

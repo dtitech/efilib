@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI HII Popup Protocol
+// ADDED: UEFI 2.7
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -36,8 +37,6 @@ typedef enum _EFI_HII_POPUP_SELECTION {
     EfiHiiPopupSelectionYes,
     EfiHiiPopupSelectionNo
 } EFI_HII_POPUP_SELECTION;
-
-//------------------------------------------------------------------------------
 
 struct _EFI_HII_POPUP_PROTOCOL;
 typedef struct _EFI_HII_POPUP_PROTOCOL EFI_HII_POPUP_PROTOCOL;

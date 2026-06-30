@@ -1,6 +1,8 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Ext SCSI Pass Thru Protocol
+// ADDED: UEFI 2.0
+// Replaces EFI_SCSI_PASS_THRU_PROTOCOL
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -15,16 +17,16 @@
 
 #define EFI_EXT_SCSI_PASS_THRU_PROTOCOL_GUID { 0x143B7632, 0xB81B, 0x4CB7, { 0xAB, 0xD3, 0xB6, 0x25, 0xA5, 0xB9, 0xBF, 0xFE } }
 
-#define TARGET_MAX_BYTES                              0x10
+#define TARGET_MAX_BYTES                                        0x10
 
-#define EFI_EXT_SCSI_PASS_THRU_ATTRIBUTES_PHYSICAL    0x0001
-#define EFI_EXT_SCSI_PASS_THRU_ATTRIBUTES_LOGICAL     0x0002
-#define EFI_EXT_SCSI_PASS_THRU_ATTRIBUTES_NONBLOCKIO  0x0004
+#define EFI_EXT_SCSI_PASS_THRU_ATTRIBUTES_PHYSICAL              0x0001
+#define EFI_EXT_SCSI_PASS_THRU_ATTRIBUTES_LOGICAL               0x0002
+#define EFI_EXT_SCSI_PASS_THRU_ATTRIBUTES_NONBLOCKIO            0x0004
 
 // DataDirection
-#define EFI_EXT_SCSI_DATA_DIRECTION_READ              0
-#define EFI_EXT_SCSI_DATA_DIRECTION_WRITE             1
-#define EFI_EXT_SCSI_DATA_DIRECTION_BIDIRECTIONAL     2
+#define EFI_EXT_SCSI_DATA_DIRECTION_READ                        0
+#define EFI_EXT_SCSI_DATA_DIRECTION_WRITE                       1
+#define EFI_EXT_SCSI_DATA_DIRECTION_BIDIRECTIONAL               2
 
 // HostAdapterStatus
 #define EFI_EXT_SCSI_STATUS_HOST_ADAPTER_OK                     0x00
@@ -55,9 +57,9 @@
 //------------------------------------------------------------------------------
 
 typedef struct _EFI_EXT_SCSI_PASS_THRU_MODE {
-    UINT32             *AdapterId;
-    UINT32             *Attributes;
-    UINT32             *IoAlign;
+    UINT32              AdapterId;
+    UINT32              Attributes;
+    UINT32              IoAlign;
 } EFI_EXT_SCSI_PASS_THRU_MODE;
 
 typedef struct _EFI_EXT_SCSI_PASS_THRU_SCSI_REQUEST_PACKET {

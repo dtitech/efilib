@@ -1,7 +1,8 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI UGA Draw Protocol
-// (deprecated)
+// ADDED: EFI 1.0
+// DEPRECATED: UEFI 2.0
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -31,8 +32,6 @@ typedef enum _EFI_UGA_BLT_OPERATION {
     EfiUgaVideoToVideo,
     EfiUgaBltMax
 } EFI_UGA_BLT_OPERATION; 
-
-//------------------------------------------------------------------------------
 
 struct _EFI_UGA_DRAW_PROTCOL;
 typedef struct _EFI_UGA_DRAW_PROTCOL EFI_UGA_DRAW_PROTOCOL;

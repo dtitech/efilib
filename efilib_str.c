@@ -926,6 +926,40 @@ UINTN EFIAPI _F_StrCatW(CHAR16 *Str1, UINTN Count, const CHAR16 *Str2)
     return i_Len;
 }
 
+UINTN EFIAPI _F_StrCatSA(CHAR8 *Str1, UINTN Count, CHAR8 Sep, const CHAR8 *Str2)
+{
+    const UINTN i_Str1Len = _F_StrLenA(Str1);
+    const UINTN i_SepLen  = (i_Str1Len > 0) ? 1 : 0;
+    const UINTN i_Str2Len = _F_StrLenA(Str2);
+    const UINTN i_Len = i_Str1Len + i_SepLen + i_Str2Len;
+
+    if (i_Len + 1 < Count)
+    {
+        if (i_SepLen)
+            *(Str1 + i_Str1Len) = Sep;
+        memcpy(Str1 + i_Str1Len + i_SepLen, Str2, i_Str2Len + 1);
+    }
+
+    return i_Len;
+}
+
+UINTN EFIAPI _F_StrCatSW(CHAR16 *Str1, UINTN Count, CHAR16 Sep, const CHAR16 *Str2)
+{
+    const UINTN i_Str1Len = _F_StrLenW(Str1);
+    const UINTN i_SepLen  = (i_Str1Len > 0) ? 1 : 0;
+    const UINTN i_Str2Len = _F_StrLenW(Str2);
+    const UINTN i_Len = i_Str1Len + i_SepLen + i_Str2Len;
+
+    if (i_Len + 1 < Count)
+    {
+        if (i_SepLen)
+            *(Str1 + i_Str1Len) = Sep;
+        memcpy(Str1 + i_Str1Len + i_SepLen, Str2, (i_Str2Len + 1) * sizeof(CHAR16));
+    }
+
+    return i_Len;
+}
+
 CHAR8 * EFIAPI _F_StrCatAD(const CHAR8 *Str1, const CHAR8 *Str2)
 {
     const UINTN i_Str1Len = _F_StrLenA(Str1);
@@ -953,6 +987,42 @@ CHAR16 * EFIAPI _F_StrCatWD(const CHAR16 *Str1, const CHAR16 *Str2)
 
     memcpy(i_Out, Str1, i_Str1Len * sizeof(CHAR16));
     memcpy(i_Out + i_Str1Len, Str2, (i_Str2Len + 1) * sizeof(CHAR16));
+    return i_Out;
+}
+
+CHAR8 * EFIAPI _F_StrCatSAD(const CHAR8 *Str1, CHAR8 Sep, const CHAR8 *Str2)
+{
+    const UINTN i_Str1Len = _F_StrLenA(Str1);
+    const UINTN i_SepLen  = (i_Str1Len > 0) ? 1 : 0;
+    const UINTN i_Str2Len = _F_StrLenA(Str2);
+    const UINTN i_Len = i_Str1Len + i_SepLen + i_Str2Len;
+    CHAR8 * i_Out = (CHAR8 *)_F_AllocatePool(i_Len + 1);
+
+    if (i_Out == NULL)
+        return NULL;
+
+    memcpy(i_Out, Str1, i_Str1Len);
+    if (i_SepLen)
+        *(i_Out + i_Str1Len) = Sep;
+    memcpy(i_Out + i_Str1Len + i_SepLen, Str2, i_Str2Len + 1);
+    return i_Out;
+}
+
+CHAR16 * EFIAPI _F_StrCatSWD(const CHAR16 *Str1, CHAR16 Sep, const CHAR16 *Str2)
+{
+    const UINTN i_Str1Len = _F_StrLenW(Str1);
+    const UINTN i_SepLen  = (i_Str1Len > 0) ? 1 : 0;
+    const UINTN i_Str2Len = _F_StrLenW(Str2);
+    const UINTN i_Len = i_Str1Len + i_SepLen + i_Str2Len;
+    CHAR16 * i_Out = (CHAR16 *)_F_AllocatePool((i_Len + 1) * sizeof(CHAR16));
+
+    if (i_Out == NULL)
+        return NULL;
+
+    memcpy(i_Out, Str1, i_Str1Len * sizeof(CHAR16));
+    if (i_SepLen)
+        *(i_Out + i_Str1Len) = Sep;
+    memcpy(i_Out + i_Str1Len + i_SepLen, Str2, (i_Str2Len + 1) * sizeof(CHAR16));
     return i_Out;
 }
 

@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Deferred Image Load Protocol
+// ADDED: UEFI 2.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

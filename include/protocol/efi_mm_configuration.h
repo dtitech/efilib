@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Management Mode Configuration Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -23,6 +24,7 @@ typedef struct _EFI_MM_RESERVED_MMRAM_REGION {
 
 struct _EFI_MM_CONFIGURATION_PROTOCOL;
 typedef struct _EFI_MM_CONFIGURATION_PROTOCOL EFI_MM_CONFIGURATION_PROTOCOL;
+typedef struct _EFI_MM_CONFIGURATION_PROTOCOL EFI_SMM_CONFIGURATION_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

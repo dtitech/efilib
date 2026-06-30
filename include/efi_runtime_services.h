@@ -36,6 +36,8 @@
 #define CAPSULE_FLAGS_POPULATE_SYSTEM_TABLE                0x00020000
 #define CAPSULE_FLAGS_INITIATE_RESET                       0x00040000
 
+//------------------------------------------------------------------------------
+
 typedef enum EFI_RESET_TYPE {
     EfiResetCold,
     EfiResetWarm,
@@ -89,6 +91,8 @@ typedef struct EFI_CAPSULE_HEADER {
     UINT32                                  CapsuleImageSize;
 } EFI_CAPSULE_HEADER;
 
+//------------------------------------------------------------------------------
+
 typedef EFI_STATUS (EFIAPI *EFI_GET_TIME)(OUT EFI_TIME *Time, OUT EFI_TIME_CAPABILITIES *Capabilities);
 typedef EFI_STATUS (EFIAPI *EFI_SET_TIME)(IN EFI_TIME *Time);
 typedef EFI_STATUS (EFIAPI *EFI_GET_WAKEUP_TIME)(OUT BOOLEAN *Enabled, OUT BOOLEAN *Pending, OUT EFI_TIME *Time);
@@ -104,6 +108,8 @@ typedef EFI_STATUS (EFIAPI *EFI_UPDATE_CAPSULE)(IN EFI_CAPSULE_HEADER **CapsuleH
 typedef EFI_STATUS (EFIAPI *EFI_QUERY_CAPSULE_CAPABILITIES)(IN EFI_CAPSULE_HEADER **CapsuleHeaderArray, IN UINTN CapsuleCount, OUT UINT64 *MaximumCapsuleSize, OUT EFI_RESET_TYPE *ResetType);
 typedef EFI_STATUS (EFIAPI *EFI_QUERY_VARIABLE_INFO)(IN UINT32 Attributes, OUT UINT64 *MaximumVariableStorageSize, OUT UINT64 *RemainingVariableStorageSize, OUT UINT64 *MaximumVariableSize);
 
+//------------------------------------------------------------------------------
+
 typedef struct EFI_RUNTIME_SERVICES {
     EFI_TABLE_HEADER                        Hdr;
     EFI_GET_TIME                            GetTime;
@@ -117,6 +123,7 @@ typedef struct EFI_RUNTIME_SERVICES {
     EFI_SET_VARIABLE                        SetVariable;
     EFI_GET_NEXT_HIGH_MONO_COUNT            GetNextHighMonotonicCount;
     EFI_RESET_SYSTEM                        ResetSystem;
+    // UEFI 2.0
     EFI_UPDATE_CAPSULE                      UpdateCapsule;
     EFI_QUERY_CAPSULE_CAPABILITIES          QueryCapsuleCapabilities;
     EFI_QUERY_VARIABLE_INFO                 QueryVariableInfo;

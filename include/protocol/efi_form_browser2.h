@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Form Browser 2 Protocol
+// ADDED: UEFI 2.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -9,8 +10,7 @@
 #ifndef _H_EFI_FORM_BROWSER2_PROTOCOL
 #define _H_EFI_FORM_BROWSER2_PROTOCOL
 //------------------------------------------------------------------------------
-#include <efi_defs.h>
-#include <protocol/efi_hii_database.h>
+#include <protocol/efi_form_browser.h>
 //------------------------------------------------------------------------------
 
 #define EFI_FORM_BROWSER2_PROTOCOL_GUID          { 0xB9D4C360, 0xBCFB, 0x4F9B, { 0x92, 0x98, 0x53, 0xC1, 0x36, 0x98, 0x22, 0x58 } }
@@ -29,13 +29,6 @@
 
 typedef UINTN EFI_BROWSER_ACTION_REQUEST;
 
-typedef struct _EFI_SCREEN_DESCRIPTOR {
-    UINTN          LeftColumn;
-    UINTN          RightColumn;
-    UINTN          TopRow;
-    UINTN          BottomRow;
-} EFI_SCREEN_DESCRIPTOR;
-
 //------------------------------------------------------------------------------
 
 struct _EFI_FORM_BROWSER2_PROTOCOL;
@@ -49,8 +42,8 @@ typedef EFI_STATUS (EFIAPI *EFI_BROWSER_CALLBACK2)(IN CONST EFI_FORM_BROWSER2_PR
 //------------------------------------------------------------------------------
 
 typedef struct _EFI_FORM_BROWSER2_PROTOCOL {
-    EFI_SEND_FORM2                     SendForm;
-    EFI_BROWSER_CALLBACK2              BrowserCallback;
+    EFI_SEND_FORM2                SendForm;
+    EFI_BROWSER_CALLBACK2         BrowserCallback;
 } EFI_FORM_BROWSER2_PROTOCOL;
 
 //------------------------------------------------------------------------------

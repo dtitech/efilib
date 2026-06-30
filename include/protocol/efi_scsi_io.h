@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI SCSI IO Protocol
+// ADDED: UEFI 2.0
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

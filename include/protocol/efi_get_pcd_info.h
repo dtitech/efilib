@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Get PCD Info Protocol
+// ADDED: PI 1.2.1
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

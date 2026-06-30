@@ -14,13 +14,14 @@
 //------------------------------------------------------------------------------
 
 typedef struct _S_HII_PackageListIter {
-    EFI_HII_PACKAGE_LIST_HEADER * i_List;
-    UINTN                         i_Offset;
+    EFI_HII_PACKAGE_LIST_HEADER * s_List;
+    UINTN                         s_Offset;
 } _T_HII_PackageListIter;
 
 //------------------------------------------------------------------------------
 
 extern const EFI_GUID gEFI_HII_DATABASE_PROTOCOL_GUID;
+extern const EFI_GUID gEFI_HII_PACKAGE_LIST_PROTOCOL_GUID;
 
 //------------------------------------------------------------------------------
 

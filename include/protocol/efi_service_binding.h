@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Service Binding Protocol
+// ADDED: UEFI 2.0
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -10,19 +11,6 @@
 #define _H_EFI_SERVICE_BINDING_PROTOCOL
 //------------------------------------------------------------------------------
 #include <efi_defs.h>
-//------------------------------------------------------------------------------
-
-// TODO:
-// EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL
-// EFI_ARP_SERVICE_BINDING_PROTOCOL
-// EFI_EAP_SERVICE_BINDING_PROTOCOL
-// EFI_IP4_SERVICE_BINDING_PROTOCOL
-// EFI_TCP4_SERVICE_BINDING_PROTOCOL
-// EFI_UDP4_SERVICE_BINDING_PROTOCOL
-// EFI_MTFTP4_SERVICE_BINDING_PROTOCOL
-// EFI_DHCP4_SERVICE_BINDING_PROTOCOL
-// EFI_REST_EX_SERVICE_BINDING_PROTOCOL
-
 //------------------------------------------------------------------------------
 
 struct _EFI_SERVICE_BINDING_PROTOCOL;

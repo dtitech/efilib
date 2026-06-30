@@ -10,8 +10,8 @@
 #define _H_EFI_HOB
 //------------------------------------------------------------------------------
 #include <efi_boot_services.h>
-#include <pi/efi_pi_def.h>
-#include <pi/efi_pi_boot_mode.h>
+#include <pi/pi_def.h>
+#include <pi/pi_boot_mode.h>
 //------------------------------------------------------------------------------
 
 #define EFI_HOB_MEMORY_ALLOC_STACK_GUID     { 0x4ED4BF27, 0x4092, 0x42E9, { 0x80, 0x7D, 0x52, 0x7B, 0x1D, 0x00, 0xC9, 0xBD } }
@@ -34,6 +34,7 @@
 #define EFI_HOB_TYPE_UNUSED                                0xFFFE
 #define EFI_HOB_TYPE_END_OF_HOB_LIST                       0xFFFF
 
+#define EFI_HOB_HANDOFF_TABLE_VERSION_PI_1_2               0x0009
 #define EFI_HOB_HANDOFF_TABLE_VERSION                      0x000A
 
 #define EFI_RESOURCE_SYSTEM_MEMORY                         0x00000000
@@ -73,7 +74,6 @@
 #define EFI_RESOURCE_ATTRIBUTE_UNCACHED_EXPORTED           0x00020000
 #define EFI_RESOURCE_ATTRIBUTE_READ_ONLY_PROTECTED         0x00040000
 
-
 #define EFI_RESOURCE_ATTRIBUTE_READ_PROTECTABLE            0x00100000
 #define EFI_RESOURCE_ATTRIBUTE_WRITE_PROTECTABLE           0x00200000
 #define EFI_RESOURCE_ATTRIBUTE_EXECUTION_PROTECTABLE       0x00400000
@@ -82,6 +82,7 @@
 #define EFI_RESOURCE_ATTRIBUTE_ENCRYPTED                   0x04000000
 #define EFI_RESOURCE_ATTRIBUTE_SPECIAL_PURPOSE             0x08000000
 #define EFI_RESOURCE_ATTRIBUTE_HOT_PLUGGABLE               0x10000000
+
 //------------------------------------------------------------------------------
 
 typedef UINT32 EFI_RESOURCE_TYPE;
@@ -184,7 +185,7 @@ typedef struct _EFI_HOB_UEFI_CAPSULE {
     UINT64                             Length;
 } EFI_HOB_UEFI_CAPSULE;
 
-typedef struct {
+typedef struct _EFI_SMRAM_HOB_DESCRIPTOR_BLOCK {
     UINT32                             NumberOfSmmReservedRegions;
     EFI_SMRAM_DESCRIPTOR               Descriptor[1];
 } EFI_SMRAM_HOB_DESCRIPTOR_BLOCK;

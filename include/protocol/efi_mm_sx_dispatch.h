@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Managament Mode SX Dispatch Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -10,27 +11,12 @@
 #define _H_EFI_MM_SX_DISPATCH_PROTOCOL
 //------------------------------------------------------------------------------
 #include <efi_mm_system_table.h>
+#include <protocol/efi_smm_sx_dispatch.h>
 //------------------------------------------------------------------------------
 
 #define EFI_MM_SX_DISPATCH_PROTOCOL_GUID    { 0x456D2859, 0xA84B, 0x4E47, { 0xA2, 0xEE, 0x32, 0x76, 0xD8, 0x86, 0x99, 0x7D } }
 
 //------------------------------------------------------------------------------
-
-typedef enum _EFI_SLEEP_TYPE {
-    SxS0,
-    SxS1,
-    SxS2,
-    SxS3,
-    SxS4,
-    SxS5,
-    EfiMaximumSleepType
-} EFI_SLEEP_TYPE;
-
-typedef enum _EFI_SLEEP_PHASE {
-    SxEntry,
-    SxExit,
-    EfiMaximumPhase
-} EFI_SLEEP_PHASE;
 
 typedef struct _EFI_MM_SX_REGISTER_CONTEXT {
     EFI_SLEEP_TYPE                Type;
@@ -39,6 +25,7 @@ typedef struct _EFI_MM_SX_REGISTER_CONTEXT {
 
 struct _EFI_MM_SX_DISPATCH_PROTOCOL;
 typedef struct _EFI_MM_SX_DISPATCH_PROTOCOL EFI_MM_SX_DISPATCH_PROTOCOL;
+typedef struct _EFI_MM_SX_DISPATCH_PROTOCOL EFI_SMM_SX_DISPATCH2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

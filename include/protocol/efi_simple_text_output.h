@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Simple Text Output Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -120,8 +121,6 @@ typedef struct _SIMPLE_TEXT_OUTPUT_MODE {
     INT32                                   CursorRow;
     BOOLEAN                                 CursorVisible;
 } SIMPLE_TEXT_OUTPUT_MODE;
-
-//------------------------------------------------------------------------------
 
 struct _EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL;
 typedef struct _EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL;

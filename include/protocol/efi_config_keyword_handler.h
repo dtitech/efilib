@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Config Keyword Handler Protocol
+// ADDED: UEFI 2.5
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

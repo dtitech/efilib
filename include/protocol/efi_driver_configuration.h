@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Driver Configuration Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -13,7 +14,6 @@
 //------------------------------------------------------------------------------
 
 #define EFI_DRIVER_CONFIGURATION_PROTOCOL_GUID   { 0x107A772B, 0xD5E1, 0x11D4, { 0x9A, 0x46, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
-#define EFI_DRIVER_CONFIGURATION2_PROTOCOL_GUID  { 0xBFD7DC1D, 0x24F1, 0x40D9, { 0x82, 0xE7, 0x2E, 0x09, 0xBB, 0x6B, 0x4E, 0xBE } }
 
 #define EFI_DRIVER_CONFIGURATION_SAFE_DEFAULTS             0x00000000
 #define EFI_DRIVER_CONFIGURATION_MANUFACTURING_DEFAULTS    0x00000001
@@ -33,7 +33,6 @@ typedef enum _EFI_DRIVER_CONFIGURATION_ACTION_REQUIRED {
 
 struct _EFI_DRIVER_CONFIGURATION_PROTOCOL;
 typedef struct _EFI_DRIVER_CONFIGURATION_PROTOCOL EFI_DRIVER_CONFIGURATION_PROTOCOL;
-typedef struct _EFI_DRIVER_CONFIGURATION_PROTOCOL EFI_DRIVER_CONFIGURATION2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

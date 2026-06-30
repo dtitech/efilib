@@ -10,7 +10,7 @@
 #define _H_EFILIB_DEVPATH
 //------------------------------------------------------------------------------
 #include <efi.h>
-#include <protocol/efi_device_path.h>
+#include <protocol/efi_device_path_from_text.h>
 //------------------------------------------------------------------------------
 
 #define _D_DEVPATH_LEN_MAX   0x10000

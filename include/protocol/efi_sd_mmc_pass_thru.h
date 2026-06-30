@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI SD MMC Pass Thru Protocol
+// ADDED: UEFI 2.6
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -60,8 +61,6 @@ typedef struct _EFI_SD_MMC_PASS_THRU_COMMAND_PACKET {
     UINT32                        OutTransferLength;
     EFI_STATUS                    TransactionStatus;
 } EFI_SD_MMC_PASS_THRU_COMMAND_PACKET;
-
-//------------------------------------------------------------------------------
 
 struct _EFI_SD_MMC_PASS_THRU_PROTOCOL;
 typedef struct _EFI_SD_MMC_PASS_THRU_PROTOCOL EFI_SD_MMC_PASS_THRU_PROTOCOL;

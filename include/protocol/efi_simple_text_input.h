@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Simple Text Input Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -20,8 +21,6 @@ typedef struct _EFI_INPUT_KEY {
     UINT16                                  ScanCode;
     CHAR16                                  UnicodeChar;
 } EFI_INPUT_KEY;
-
-//------------------------------------------------------------------------------
 
 struct _EFI_SIMPLE_TEXT_INPUT_PROTOCOL;
 typedef struct _EFI_SIMPLE_TEXT_INPUT_PROTOCOL EFI_SIMPLE_TEXT_INPUT_PROTOCOL;

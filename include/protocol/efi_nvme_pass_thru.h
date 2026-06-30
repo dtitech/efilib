@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI NVME Pass Thru Protocol
+// ADDED: UEFI 2.5
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -78,8 +79,6 @@ typedef struct _EFI_NVM_EXPRESS_PASS_THRU_COMMAND_PACKET {
     EFI_NVM_EXPRESS_COMMAND      *NvmeCmd;
     EFI_NVM_EXPRESS_COMPLETION   *NvmeCompletion;
 } EFI_NVM_EXPRESS_PASS_THRU_COMMAND_PACKET;
-
-//------------------------------------------------------------------------------
 
 struct  _EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL;
 typedef struct  _EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL EFI_NVM_EXPRESS_PASS_THRU_PROTOCOL;

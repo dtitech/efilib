@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Timestamp Protocol
+// ADDED: UEFI 2.4
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -21,8 +22,12 @@ typedef struct {
    UINT64                         EndValue;
 } EFI_TIMESTAMP_PROPERTIES;
 
-typedef UINT64 (EFIAPI *TIMESTAMP_GET) (VOID);
-typedef EFI_STATUS (EFIAPI *TIMESTAMP_GET_PROPERTIES) (OUT EFI_TIMESTAMP_PROPERTIES *Properties);
+//------------------------------------------------------------------------------
+
+typedef UINT64 (EFIAPI *TIMESTAMP_GET)(VOID);
+typedef EFI_STATUS (EFIAPI *TIMESTAMP_GET_PROPERTIES)(OUT EFI_TIMESTAMP_PROPERTIES *Properties);
+
+//------------------------------------------------------------------------------
 
 typedef struct _EFI_TIMESTAMP_PROTOCOL {
    TIMESTAMP_GET                  GetTimestamp;

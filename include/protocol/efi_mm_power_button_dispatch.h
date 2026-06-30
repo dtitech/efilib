@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Management Mode Power Button Dispatch Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -10,17 +11,12 @@
 #define _H_EFI_MM_POWER_BUTTON_DISPATCH_PROTOCOL
 //------------------------------------------------------------------------------
 #include <efi_mm_system_table.h>
+#include <protocol/efi_smm_power_button_dispatch.h>
 //------------------------------------------------------------------------------
 
 #define EFI_MM_POWER_BUTTON_DISPATCH_PROTOCOL_GUID    { 0x1B1183FA, 0x1823, 0x46A7, { 0x88, 0x72, 0x9C, 0x57, 0x87, 0x55, 0x40, 0x9D } }
 
 //------------------------------------------------------------------------------
-
-typedef enum _EFI_POWER_BUTTON_PHASE {
-    EfiPowerButtonEntry,
-    EfiPowerButtonExit,
-    EfiPowerButtonMax
-} EFI_POWER_BUTTON_PHASE;
 
 typedef struct _EFI_MM_POWER_BUTTON_REGISTER_CONTEXT {
     EFI_POWER_BUTTON_PHASE             Phase;
@@ -28,6 +24,7 @@ typedef struct _EFI_MM_POWER_BUTTON_REGISTER_CONTEXT {
 
 struct _EFI_MM_POWER_BUTTON_DISPATCH_PROTOCOL;
 typedef struct _EFI_MM_POWER_BUTTON_DISPATCH_PROTOCOL EFI_MM_POWER_BUTTON_DISPATCH_PROTOCOL;
+typedef struct _EFI_MM_POWER_BUTTON_DISPATCH_PROTOCOL EFI_SMM_POWER_BUTTON_DISPATCH2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

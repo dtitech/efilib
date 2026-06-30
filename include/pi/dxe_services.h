@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // DXE Services table
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -64,6 +65,8 @@ typedef struct _EFI_GCD_IO_SPACE_DESCRIPTOR {
 
 //------------------------------------------------------------------------------
 
+typedef VOID (EFIAPI *DXE_ENTRY_POINT)(IN CONST VOID *HobStart);
+
 typedef EFI_STATUS (EFIAPI *EFI_ADD_MEMORY_SPACE)(IN EFI_GCD_MEMORY_TYPE GcdMemoryType, IN EFI_PHYSICAL_ADDRESS BaseAddress, IN UINT64 Length, IN UINT64 Capabilities);
 typedef EFI_STATUS (EFIAPI *EFI_ALLOCATE_MEMORY_SPACE)(IN EFI_GCD_ALLOCATE_TYPE GcdAllocateType, IN EFI_GCD_MEMORY_TYPE GcdMemoryType, IN UINTN Alignment, IN UINT64 Length, IN OUT EFI_PHYSICAL_ADDRESS *BaseAddress, IN EFI_HANDLE ImageHandle, IN EFI_HANDLE DeviceHandle OPTIONAL);
 typedef EFI_STATUS (EFIAPI *EFI_FREE_MEMORY_SPACE)(IN EFI_PHYSICAL_ADDRESS BaseAddress, IN UINT64 Length);
@@ -77,13 +80,10 @@ typedef EFI_STATUS (EFIAPI *EFI_FREE_IO_SPACE)(IN EFI_PHYSICAL_ADDRESS BaseAddre
 typedef EFI_STATUS (EFIAPI *EFI_REMOVE_IO_SPACE)(IN EFI_PHYSICAL_ADDRESS BaseAddress, IN UINT64 Length);
 typedef EFI_STATUS (EFIAPI *EFI_GET_IO_SPACE_DESCRIPTOR)(IN EFI_PHYSICAL_ADDRESS BaseAddress, OUT EFI_GCD_IO_SPACE_DESCRIPTOR *Descriptor);
 typedef EFI_STATUS (EFIAPI *EFI_GET_IO_SPACE_MAP)(OUT UINTN *NumberOfDescriptors, OUT EFI_GCD_IO_SPACE_DESCRIPTOR **IoSpaceMap);
-
 typedef EFI_STATUS (EFIAPI *EFI_DISPATCH)(VOID);
 typedef EFI_STATUS (EFIAPI *EFI_SCHEDULE)(IN EFI_HANDLE FirmwareVolumeHandle, IN CONST EFI_GUID *FileName);
 typedef EFI_STATUS (EFIAPI *EFI_TRUST)(IN EFI_HANDLE FirmwareVolumeHandle, IN CONST EFI_GUID *FileName);
-
 typedef EFI_STATUS (EFIAPI *EFI_PROCESS_FIRMWARE_VOLUME)(IN CONST VOID *FirmwareVolumeHeader, IN UINTN Size, OUT EFI_HANDLE *FirmwareVolumeHandle);
-
 typedef EFI_STATUS (EFIAPI *EFI_SET_MEMORY_SPACE_CAPABILITIES)(IN EFI_PHYSICAL_ADDRESS BaseAddress, IN UINT64 Length, IN UINT64 Capabilities);
 
 //------------------------------------------------------------------------------
@@ -111,7 +111,7 @@ typedef struct _DXE_SERVICES {
     // Service to process a single firmware volume found in a capsule
     EFI_PROCESS_FIRMWARE_VOLUME        ProcessFirmwareVolume;
     // Extensions to Global Coherency Domain Services
-    EFI_SET_MEMORY_SPACE_CAPABILITIES  SetMemorySpaceCapabilities;
+    EFI_SET_MEMORY_SPACE_CAPABILITIES  SetMemorySpaceCapabilities; // NOT IN PI 1.2
 } DXE_SERVICES;
 
 //------------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Erase Block Protocol
+// ADDED: UEFI 2.6
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //

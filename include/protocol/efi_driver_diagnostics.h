@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Driver Diagnostics Protocol
+// ADDED: EFI 1.10
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -13,7 +14,6 @@
 //------------------------------------------------------------------------------
 
 #define EFI_DRIVER_DIAGNOSTICS_PROTOCOL_GUID  { 0x0784924F, 0xE296, 0x11D4, { 0x9A, 0x49, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D } }
-#define EFI_DRIVER_DIAGNOSTICS2_PROTOCOL_GUID { 0x4D330321, 0x025F, 0x4AAC, { 0x90, 0xD8, 0x5E, 0xD9, 0x00, 0x17, 0x3B, 0x63 } }
 
 //------------------------------------------------------------------------------
 
@@ -28,7 +28,6 @@ typedef enum _EFI_DRIVER_DIAGNOSTIC_TYPE {
 
 struct _EFI_DRIVER_DIAGNOSTICS_PROTOCOL;
 typedef struct _EFI_DRIVER_DIAGNOSTICS_PROTOCOL EFI_DRIVER_DIAGNOSTICS_PROTOCOL;
-typedef struct _EFI_DRIVER_DIAGNOSTICS_PROTOCOL EFI_DRIVER_DIAGNOSTICS2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 

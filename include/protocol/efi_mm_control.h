@@ -1,6 +1,7 @@
 //------------------------------------------------------------------------------
 // @file
 // EFI Management Mode Control Protocol
+// ADDED: PI 1.2
 //
 // Copyright (c) 2025-2026, DTI Technologies s.r.o. All rights reserved.
 //
@@ -20,6 +21,7 @@ typedef UINTN EFI_MM_PERIOD;
 
 struct _EFI_MM_CONTROL_PROTOCOL;
 typedef struct _EFI_MM_CONTROL_PROTOCOL EFI_MM_CONTROL_PROTOCOL;
+typedef struct _EFI_MM_CONTROL_PROTOCOL EFI_SMM_CONTROL2_PROTOCOL;
 
 //------------------------------------------------------------------------------
 
